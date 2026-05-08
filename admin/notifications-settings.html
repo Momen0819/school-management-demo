@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Notification settings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1>Notification settings</h1><div class="subtitle">Channel providers and defaults</div></div><div class="page-actions"><button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button></div></div>
+<div class="form-tabs"><a class="tab" href="notifications-send.html">Send</a><a class="tab" href="notifications-templates.html">Templates</a><a class="tab" href="notifications-history.html">History</a><a class="tab active" href="notifications-settings.html">Settings</a></div>
+<div class="grid-2">
+<section class="card"><header class="card-header"><h3 class="card-title"><i class="bi bi-whatsapp text-success"></i> WhatsApp Business</h3><span class="badge badge-success badge-dot">Connected</span></header><div class="card-body"><div class="setting-list">
+  <div class="setting"><div><b>Phone number</b><div class="text-xs text-muted">Verified by Meta</div></div><span class="mono">+20 100 999 8877</span></div>
+  <div class="setting"><div><b>Display name</b></div><span>Al-Andalus School</span></div>
+  <div class="setting"><div><b>Daily limit</b><div class="text-xs text-muted">Tier 3 - 100K messages</div></div><span class="mono">100,000</span></div>
+  <div class="setting"><div><b>Business verified</b></div><label class="switch"><input type="checkbox" checked disabled><span class="slider"></span></label></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title"><i class="bi bi-chat-text text-info"></i> SMS Gateway</h3><span class="badge badge-success badge-dot">Connected</span></header><div class="card-body"><div class="setting-list">
+  <div class="setting"><div><b>Provider</b></div><span>Vodafone Egypt</span></div>
+  <div class="setting"><div><b>Sender ID</b></div><span class="mono">ALANDALUS</span></div>
+  <div class="setting"><div><b>Balance</b></div><b class="mono text-warning">EGP 1,240</b></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title">Defaults</h3></header><div class="card-body"><div class="setting-list">
+  <div class="setting"><div><b>Quiet hours</b><div class="text-xs text-muted">No messages 9 PM - 7 AM</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="setting"><div><b>Send report cards via</b></div><select class="form-select" style="width:auto"><option>WhatsApp</option><option>SMS</option><option>Both</option></select></div>
+  <div class="setting"><div><b>Default language</b></div><select class="form-select" style="width:auto"><option>Arabic</option><option>English</option><option>Auto-detect</option></select></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title">Test message</h3></header><div class="card-body"><div class="form-grid">
+  <div class="form-field"><label class="form-label">Recipient</label><input class="form-control mono" dir="ltr" placeholder="+20 1XX XXX XXXX"></div>
+  <div class="form-field"><label class="form-label">Channel</label><select class="form-select"><option>WhatsApp</option><option>SMS</option></select></div>
+  <div class="form-field"><button class="btn btn-secondary btn-block"><i class="bi bi-send"></i> Send test</button></div>
+</div></div></section>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

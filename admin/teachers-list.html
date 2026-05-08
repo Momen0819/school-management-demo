@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Teachers</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="nav.teachers"></h1><div class="subtitle" data-i18n="teachers.count"></div></div>
+  <div class="page-actions"><button class="btn btn-secondary"><i class="bi bi-upload"></i> <span data-i18n="common.import"></span></button><a class="btn btn-primary" href="teacher-edit.html"><i class="bi bi-plus-lg"></i> <span data-i18n="teachers.add"></span></a></div>
+</div>
+<section class="card" style="overflow:visible">
+  <div class="filter-bar">
+    <div class="search input-group"><span class="input-icon"><i class="bi bi-search"></i></span><input class="form-control" data-i18n-placeholder="teachers.searchPh"></div>
+    <select class="form-select"><option data-i18n="teachers.allSubjects"></option></select>
+    <select class="form-select"><option data-i18n="teachers.allStatus"></option></select>
+  </div>
+  <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="teachers.teacher"></th><th data-i18n="teachers.subject"></th><th data-i18n="common.email"></th><th data-i18n="common.mobile"></th><th data-i18n="teachers.classes"></th><th data-i18n="common.status"></th><th></th></tr></thead><tbody>
+  <tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-c">M</div><div class="name"><bdi>Ms. Mona Elsayed</bdi><span class="secondary"><bdi>منى السيد</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.math"></span></td>
+    <td class="mono"><bdi dir="ltr">m.elsayed@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 100 222 3333</bdi></td>
+    <td class="mono">5</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-b">M</div><div class="name"><bdi>Mr. Kareem Nabil</bdi><span class="secondary"><bdi>كريم نبيل</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.english"></span></td>
+    <td class="mono"><bdi dir="ltr">k.nabil@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 100 444 5555</bdi></td>
+    <td class="mono">4</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-c">M</div><div class="name"><bdi>Ms. Sara Mahmoud</bdi><span class="secondary"><bdi>سارة محمود</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.science"></span></td>
+    <td class="mono"><bdi dir="ltr">s.mahmoud@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 100 666 7777</bdi></td>
+    <td class="mono">6</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-a">M</div><div class="name"><bdi>Mr. Ahmed Fathi</bdi><span class="secondary"><bdi>أحمد فتحي</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.arabic"></span></td>
+    <td class="mono"><bdi dir="ltr">a.fathi@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 100 888 9999</bdi></td>
+    <td class="mono">3</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-d">M</div><div class="name"><bdi>Ms. Layla Hassan</bdi><span class="secondary"><bdi>ليلى حسن</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.religion"></span></td>
+    <td class="mono"><bdi dir="ltr">l.hassan@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 101 111 2222</bdi></td>
+    <td class="mono">2</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-f">M</div><div class="name"><bdi>Mr. Tarek Mansour</bdi><span class="secondary"><bdi>طارق منصور</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.social"></span></td>
+    <td class="mono"><bdi dir="ltr">t.mansour@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 101 333 4444</bdi></td>
+    <td class="mono">5</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-e">M</div><div class="name"><bdi>Ms. Hana Yousef</bdi><span class="secondary"><bdi>هنا يوسف</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.art"></span></td>
+    <td class="mono"><bdi dir="ltr">h.yousef@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 101 555 6666</bdi></td>
+    <td class="mono">8</td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-b">M</div><div class="name"><bdi>Mr. Hossam Ramy</bdi><span class="secondary"><bdi>حسام رامي</bdi></span></div></div></td>
+    <td><span class="badge badge-primary" data-i18n="options.subj.pe"></span></td>
+    <td class="mono"><bdi dir="ltr">h.ramy@school.eg</bdi></td>
+    <td class="mono"><bdi dir="ltr">+20 101 777 8888</bdi></td>
+    <td class="mono">9</td>
+    <td><span class="badge badge-neutral badge-dot" data-i18n="common.inactive"></span></td>
+    <td class="col-actions"><a class="btn btn-icon btn-sm btn-ghost" href="teacher-edit.html"><i class="bi bi-pencil"></i></a><a class="btn btn-icon btn-sm btn-ghost" href="teacher-assignments.html"><i class="bi bi-grid-3x3-gap"></i></a></td>
+  </tr>
+  </tbody></table></div>
+</section></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

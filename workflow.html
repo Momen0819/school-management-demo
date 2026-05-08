@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل سير العمل — نظام إدارة المدارس</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/rtl.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<style>
+  :root {
+    --step-dot-size: 32px;
+    --step-line-width: 2px;
+  }
+  body { background: var(--c-bg); }
+  .wf-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+  .wf-header { text-align: center; margin-bottom: 60px; }
+  .wf-header h1 { font-weight: 800; font-size: 36px; color: var(--c-primary); margin-bottom: 12px; }
+  .wf-header p { font-size: 18px; color: var(--c-text-muted); }
+  
+  .persona-section { margin-bottom: 80px; }
+  .persona-title { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin-bottom: 30px; 
+    padding-bottom: 15px; 
+    border-bottom: 2px solid var(--c-border);
+  }
+  .persona-title i { font-size: 32px; color: var(--c-primary); }
+  .persona-title h2 { font-size: 24px; font-weight: 700; margin: 0; }
+  
+  .workflow-steps { position: relative; padding-inline-start: 40px; }
+  .workflow-steps::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--step-dot-size) / 2 - var(--step-line-width) / 2);
+    top: 0;
+    bottom: 0;
+    width: var(--step-line-width);
+    background: var(--c-border);
+    z-index: 0;
+  }
+  
+  .step-item { position: relative; margin-bottom: 40px; }
+  .step-dot {
+    position: absolute;
+    inset-inline-start: calc(-40px);
+    width: var(--step-dot-size);
+    height: var(--step-dot-size);
+    background: var(--c-surface);
+    border: 2px solid var(--c-primary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--c-primary);
+    z-index: 1;
+  }
+  .step-content {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+  }
+  .step-content:hover { transform: translateX(-5px); box-shadow: var(--shadow-md); }
+  .step-content h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--c-text); }
+  .step-content p { font-size: 14px; color: var(--c-text-muted); margin-bottom: 16px; line-height: 1.6; }
+  
+  .screen-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .screen-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--c-bg-alt);
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .screen-link:hover { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+  .screen-link i { font-size: 14px; }
+
+  .badge-role {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--c-primary-bg);
+    color: var(--c-primary);
+    font-weight: 700;
+    margin-inline-start: 10px;
+  }
+</style>
+</head>
+<body class="theme-admin">
+
+<div class="wf-container">
+  <header class="wf-header">
+    <h1>دليل سير العمل (Workflow)</h1>
+    <p>شرح تفصيلي لخطوات العمل لكل مستخدم في النظام مع روابط الشاشات</p>
+  </header>
+
+  <!-- 1. Admin System -->
+  <section class="persona-section">
+    <div class="persona-title">
+      <i class="bi bi-shield-lock-fill"></i>
+      <h2>نظام مدير النظام (Admin)</h2>
+    </div>
+    
+    <div class="workflow-steps">
+      <div class="step-item">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h3>التهيئة والإعداد الأولي</h3>
+          <p>تبدأ الرحلة بتهيئة الهيكل الأكاديمي للمدرسة، حيث يتم تعريف المراحل الدراسية، الصفوف، الفصول، والمواد الدراسية وقواعد توزيع الدرجات.</p>
+          <div class="screen-links">
+            <a href="admin/settings-school.html" class="screen-link"><i class="bi bi-gear"></i> بيانات المدرسة</a>
+            <a href="admin/roles.html" class="screen-link"><i class="bi bi-person-badge"></i> الصلاحيات</a>
+            <a href="admin/policies.html" class="screen-link"><i class="bi bi-shield-check"></i> السياسات</a>
+            <a href="admin/settings-system.html" class="screen-link"><i class="bi bi-cpu"></i> إعدادات النظام</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h3>إدارة الطلاب وأولياء الأمور</h3>
+          <p>إدخال بيانات الطلاب الجدد عبر معالج الإضافة (Wizard)، وربط كل طالب بولي أمره لتفعيل وصول ولي الأمر للنظام واستلام الإشعارات.</p>
+          <div class="screen-links">
+            <a href="admin/student-create.html" class="screen-link"><i class="bi bi-person-plus"></i> إضافة طالب جديد</a>
+            <a href="admin/students-list.html" class="screen-link"><i class="bi bi-people"></i> قائمة الطلاب</a>
+            <a href="admin/users.html" class="screen-link"><i class="bi bi-person-gear"></i> حسابات أولياء الأمور</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h3>التسجيل الأكاديمي والترحيل</h3>
+          <p>توزيع الطلاب على الفصول الدراسية للعام الحالي، وإجراء عمليات النقل بين الفصول أو الترحيل السنوي للناجحين للعام التالي.</p>
+          <div class="screen-links">
+            <a href="admin/enroll-hub.html" class="screen-link"><i class="bi bi-journal-check"></i> مركز التسجيل</a>
+            <a href="admin/enroll-bulk.html" class="screen-link"><i class="bi bi-grid-3x3-gap"></i> تسجيل جماعي</a>
+            <a href="admin/enroll-rollover.html" class="screen-link"><i class="bi bi-arrow-repeat"></i> الترحيل السنوي</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">4</div>
+        <div class="step-content">
+          <h3>إدارة المعلمين والتكليفات</h3>
+          <p>تعريف المعلمين وإسناد المواد الدراسية والفصول لهم، مما يتيح لهم الوصول لشاشات رصد الدرجات الخاصة بفصولهم فقط.</p>
+          <div class="screen-links">
+            <a href="admin/teachers-list.html" class="screen-link"><i class="bi bi-person-workspace"></i> قائمة المعلمين</a>
+            <a href="admin/teacher-assignments.html" class="screen-link"><i class="bi bi-card-checklist"></i> تكليفات المواد</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">5</div>
+        <div class="step-content">
+          <h3>الرقابة على الدرجات والنتائج</h3>
+          <p>متابعة عمليات رصد الدرجات، واعتمادها لإغلاق التعديل عليها، تمهيداً لإصدار الشهادات والتقارير.</p>
+          <div class="screen-links">
+            <a href="admin/marks-context.html" class="screen-link"><i class="bi bi-table"></i> سياق الدرجات</a>
+            <a href="admin/marks-grid.html" class="screen-link"><i class="bi bi-check2-all"></i> اعتماد الدرجات</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">6</div>
+        <div class="step-content">
+          <h3>التقارير والتواصل</h3>
+          <p>إصدار كشوف الدرجات (Report Cards) والبيانات السنوية، وإرسال الإشعارات والنتائج لأولياء الأمور عبر الواتساب.</p>
+          <div class="screen-links">
+            <a href="admin/reports-hub.html" class="screen-link"><i class="bi bi-file-earmark-pdf"></i> مركز التقارير</a>
+            <a href="admin/notifications-send.html" class="screen-link"><i class="bi bi-whatsapp"></i> إرسال إشعارات</a>
+            <a href="admin/notifications-history.html" class="screen-link"><i class="bi bi-clock-history"></i> سجل الإرسال</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Teacher System -->
+  <section class="persona-section">
+    <div class="persona-title">
+      <i class="bi bi-person-workspace"></i>
+      <h2>نظام المعلم (Teacher)</h2>
+    </div>
+    
+    <div class="workflow-steps">
+      <div class="step-item">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h3>متابعة المهام اليومية</h3>
+          <p>من خلال لوحة تحكم المعلم، يمكنه معرفة المواد المسندة إليه والطلاب في فصوله، والمهام المطلوب تنفيذها.</p>
+          <div class="screen-links">
+            <a href="admin/teacher-dashboard.html" class="screen-link"><i class="bi bi-speedometer2"></i> لوحة المعلم</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h3>رصد درجات الطلاب</h3>
+          <p>الدخول على شبكة الدرجات للفصل والمادة المحددة، ورصد درجات الاختبارات، السلوك، والنشاط لكل طالب.</p>
+          <div class="screen-links">
+            <a href="admin/marks-grid.html" class="screen-link"><i class="bi bi-pencil-square"></i> إدخال الدرجات</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h3>تسجيل الحضور والغياب</h3>
+          <p>متابعة حضور الطلاب في حصص المادة المسندة إليه (في حالة تفعيل المديول).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Parent System -->
+  <section class="persona-section">
+    <div class="persona-title">
+      <i class="bi bi-house-heart-fill"></i>
+      <h2>نظام ولي الأمر (Parent)</h2>
+    </div>
+    
+    <div class="workflow-steps">
+      <div class="step-item">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h3>نظرة عامة على الأبناء</h3>
+          <p>بمجرد الدخول، يرى ولي الأمر بطاقات ملخصة لكل ابن من أبنائه المسجلين في المدرسة.</p>
+          <div class="screen-links">
+            <a href="parent/dashboard.html" class="screen-link"><i class="bi bi-grid-1x2"></i> لوحة تحكم ولي الأمر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h3>متابعة النتائج والدرجات</h3>
+          <p>الاطلاع على تفاصيل درجات كل مادة في الاختبارات المختلفة (نصف العام، أعمال السنة، إلخ).</p>
+          <div class="screen-links">
+            <a href="parent/child-marks.html" class="screen-link"><i class="bi bi-award"></i> درجات الابن</a>
+            <a href="parent/child-profile.html" class="screen-link"><i class="bi bi-person-badge"></i> ملف الابن الأكاديمي</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h3>الإشعارات والتقارير</h3>
+          <p>استلام التنبيهات المدرسية، وتحميل الشهادات والتقارير بصيغة PDF فور صدورها.</p>
+          <div class="screen-links">
+            <a href="parent/notifications.html" class="screen-link"><i class="bi bi-bell"></i> مركز الإشعارات</a>
+            <a href="parent/child-reports.html" class="screen-link"><i class="bi bi-file-earmark-text"></i> التقارير والشهادات</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center; padding: 40px 0; color: var(--c-text-muted); font-size: 14px;">
+    &copy; 2026 نظام إدارة المدارس المتكامل. جميع الحقوق محفوظة.
+  </footer>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/shell.js"></script>
+</body>
+</html>

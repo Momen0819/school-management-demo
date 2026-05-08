@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Password Policy — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="users.tab.policy"></h1><div class="subtitle" data-i18n="policy.desc"></div></div><div class="page-actions"><button class="btn btn-primary"><i class="bi bi-check-lg"></i> <span data-i18n="policy.save"></span></button></div></div>
+<div class="form-tabs"><a class="tab" href="users.html" data-i18n="users.tab.users"></a><a class="tab" href="roles.html" data-i18n="users.tab.roles"></a><a class="tab active" href="policies.html" data-i18n="users.tab.policy"></a></div>
+<div class="grid-2">
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="policy.strength"></h3></header><div class="card-body"><div class="setting-list">
+  <div class="setting"><div><b data-i18n="policy.len"></b><div class="text-xs text-muted" data-i18n="policy.rec8"></div></div><input class="form-control mono" type="number" value="8" style="width:80px"></div>
+  <div class="setting"><div><b data-i18n="policy.upper"></b></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="setting"><div><b data-i18n="policy.num"></b></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="setting"><div><b data-i18n="policy.sym"></b></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+  <div class="setting"><div><b data-i18n="policy.disallowCommon"></b><div class="text-xs text-muted" data-i18n="policy.top10k"></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="policy.lifecycle"></h3></header><div class="card-body"><div class="setting-list">
+  <div class="setting"><div><b data-i18n="policy.expire"></b><div class="text-xs text-muted" data-i18n="policy.forceChange"></div></div><select class="form-select" style="width:auto"><option data-i18n="policy.never"></option><option selected data-i18n="policy.90d"></option><option data-i18n="policy.180d"></option></select></div>
+  <div class="setting"><div><b data-i18n="policy.noReuse"></b><div class="text-xs text-muted" data-i18n="policy.lastN"></div></div><input class="form-control mono" type="number" value="5" style="width:80px"></div>
+  <div class="setting"><div><b data-i18n="policy.lockAttempts"></b></div><input class="form-control mono" type="number" value="5" style="width:80px"></div>
+  <div class="setting"><div><b data-i18n="policy.lockDuration"></b></div><select class="form-select" style="width:auto"><option data-i18n="time.dur.5m"></option><option selected data-i18n="time.dur.15m"></option><option data-i18n="time.dur.1h"></option></select></div>
+  <div class="setting"><div><b data-i18n="policy.2fa"></b></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+</div></div></section>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

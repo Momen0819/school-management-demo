@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Users — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header">
+  <div><h1 data-i18n="nav.users"></h1><div class="subtitle" data-i18n="users.desc"></div></div>
+  <div class="page-actions"><button class="btn btn-secondary"><i class="bi bi-download"></i> <span data-i18n="common.export"></span></button><button class="btn btn-primary"><i class="bi bi-plus-lg"></i> <span data-i18n="users.add"></span></button></div>
+</div>
+<div class="form-tabs"><a class="tab active" href="users.html" data-i18n="nav.users"></a><a class="tab" href="roles.html" data-i18n="users.tab.roles"></a><a class="tab" href="policies.html" data-i18n="users.tab.policy"></a></div>
+<section class="card" style="overflow:visible">
+  <div class="filter-bar">
+    <div class="search input-group"><span class="input-icon"><i class="bi bi-search"></i></span><input class="form-control" data-i18n-placeholder="users.searchPh"></div>
+    <select class="form-select"><option data-i18n="users.allRoles"></option><option data-i18n="users.role.admin"></option><option data-i18n="users.role.teacher"></option><option data-i18n="users.role.parent"></option></select>
+    <select class="form-select"><option data-i18n="teachers.allStatus"></option><option data-i18n="common.active"></option><option data-i18n="common.locked"></option><option data-i18n="common.pending"></option></select>
+  </div>
+  <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="users.user"></th><th data-i18n="common.email"></th><th data-i18n="users.role"></th><th data-i18n="users.lastLogin"></th><th data-i18n="common.status"></th><th></th></tr></thead><tbody>
+  <tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-a">أ</div><div class="name"><bdi>أحمد عبد الرحمن</bdi><span class="secondary"><bdi>Ahmed Abdelrahman</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">a.abdelrahman@school.eg</bdi></td>
+    <td><span class="badge badge-primary" data-i18n="users.role.super"></span></td>
+    <td class="text-muted" data-i18n="time.2m"></td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-c">م</div><div class="name"><bdi>منى السيد</bdi><span class="secondary"><bdi>Mona Elsayed</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">m.elsayed@school.eg</bdi></td>
+    <td><span class="badge badge-neutral"><span data-i18n="options.subj.math"></span> <span data-i18n="users.role.teacher"></span></span></td>
+    <td class="text-muted" data-i18n="time.15m"></td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-b">ك</div><div class="name"><bdi>كريم نبيل</bdi><span class="secondary"><bdi>Kareem Nabil</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">k.nabil@school.eg</bdi></td>
+    <td><span class="badge badge-neutral"><span data-i18n="options.subj.english"></span> <span data-i18n="users.role.teacher"></span></span></td>
+    <td class="text-muted" data-i18n="time.1h"></td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-d">ن</div><div class="name"><bdi>نادية حسن</bdi><span class="secondary"><bdi>Nadia Hassan</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">n.hassan@school.eg</bdi></td>
+    <td><span class="badge badge-neutral" data-i18n="users.role.registrar"></span></td>
+    <td class="text-muted" data-i18n="time.today914"></td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-e">م</div><div class="name"><bdi>محمد ياسر</bdi><span class="secondary"><bdi>Mohamed Yasser</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">m.yasser@school.eg</bdi></td>
+    <td><span class="badge badge-neutral" data-i18n="users.role.reportsManager"></span></td>
+    <td class="text-muted" data-i18n="time.yesterday"></td>
+    <td><span class="badge badge-success badge-dot" data-i18n="common.active"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-f">ح</div><div class="name"><bdi>حسام الدين</bdi><span class="secondary"><bdi>Hossam Eldin</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">h.eldin@school.eg</bdi></td>
+    <td><span class="badge badge-neutral" data-i18n="users.role.vicePrincipal"></span></td>
+    <td class="text-muted" data-i18n="time.3d"></td>
+    <td><span class="badge badge-danger badge-dot" data-i18n="common.locked"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr><tr>
+    <td><div class="user-cell"><div class="avatar avatar-sm avatar-color-c">س</div><div class="name"><bdi>سارة محمود</bdi><span class="secondary"><bdi>Sara Mahmoud</bdi></span></div></div></td>
+    <td class="mono"><bdi dir="ltr">s.mahmoud@school.eg</bdi></td>
+    <td><span class="badge badge-neutral"><span data-i18n="options.subj.science"></span> <span data-i18n="users.role.teacher"></span></span></td>
+    <td class="text-muted">—</td>
+    <td><span class="badge badge-warning badge-dot" data-i18n="common.pending"></span></td>
+    <td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-pencil"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-key"></i></button><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-three-dots-vertical"></i></button></td>
+  </tr>
+  </tbody></table></div>
+</section></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

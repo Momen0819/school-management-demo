@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Students — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header">
+  <div><h1 data-i18n="students.title"></h1><div class="subtitle" data-i18n="students.subtitle"></div></div>
+  <div class="page-actions">
+    <button class="btn btn-secondary"><i class="bi bi-upload"></i><span data-i18n="students.import"></span></button>
+    <button class="btn btn-secondary"><i class="bi bi-images"></i><span data-i18n="students.massPhotos"></span></button>
+    <a class="btn btn-primary" href="student-create.html"><i class="bi bi-plus-lg"></i><span data-i18n="students.add"></span></a>
+  </div>
+</div>
+<section class="card" style="overflow:visible">
+  <div class="filter-bar">
+    <div class="search input-group"><span class="input-icon"><i class="bi bi-search"></i></span><input class="form-control" data-i18n-placeholder="students.searchPh"></div>
+    <select class="form-select"><option>2025-2026</option><option>2024-2025</option></select>
+    <select class="form-select"><option data-i18n="students.filter.allGrades"></option><option data-i18n="options.grade1"></option><option data-i18n="options.grade2"></option><option data-i18n="options.grade3"></option><option data-i18n="options.grade4"></option><option data-i18n="options.grade5"></option><option data-i18n="options.grade6"></option></select>
+    <select class="form-select"><option data-i18n="students.filter.allClasses"></option><option>6A</option><option>6B</option></select>
+    <select class="form-select"><option data-i18n="students.filter.allSections"></option><option>A</option><option>B</option><option>C</option></select>
+    <select class="form-select"><option data-i18n="common.status"></option><option data-i18n="common.active"></option><option data-i18n="common.inactive"></option></select>
+    <button class="btn btn-ghost btn-sm" title="Save preset"><i class="bi bi-bookmark"></i></button>
+    <button class="btn btn-ghost btn-sm" data-i18n="common.reset"></button>
+  </div>
+  <div class="active-chips">
+    <span class="chip"><span data-i18n="options.grade6"></span> <i class="bi bi-x chip-x"></i></span>
+    <span class="chip"><span data-i18n="common.active"></span> <i class="bi bi-x chip-x"></i></span>
+  </div>
+  <div id="bulk-bar" class="bulk-bar hidden">
+    <span class="count"><span id="sel-count">0</span> <span data-i18n="students.selected"></span></span>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-whatsapp"></i><span data-i18n="bulk.send"></span></button>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left-right icon-flip"></i><span data-i18n="bulk.move"></span></button>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-toggle-on"></i><span data-i18n="bulk.changeStatus"></span></button>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-printer"></i><span data-i18n="bulk.printRoster"></span></button>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-download"></i><span data-i18n="bulk.export"></span></button>
+    <button class="btn btn-secondary btn-sm" id="bulk-clear" style="margin-inline-start:auto" data-i18n="bulk.clear"></button>
+  </div>
+  <div class="table-wrap">
+    <table class="table-data" id="students-table">
+      <thead><tr>
+        <th class="col-checkbox"><label class="form-check"><input type="checkbox" id="sel-all"><span class="check-box"></span></label></th>
+        <th data-i18n="students.code"></th>
+        <th data-i18n="common.name"></th>
+        <th data-i18n="students.gender"></th>
+        <th data-i18n="students.grade"></th>
+        <th data-i18n="students.class"></th><th data-i18n="students.section"></th>
+        <th data-i18n="students.dob"></th>
+        <th data-i18n="students.mobile"></th>
+        <th data-i18n="common.status"></th>
+        <th></th>
+      </tr></thead>
+      <tbody id="students-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pagination-bar">
+    <div class="page-size" data-i18n="students.showPerPage" data-i18n-vars='{"n":"<select class=\"form-select d-inline-block w-auto\"><option>10</option><option selected>25</option><option>50</option></select>"}'></div>
+    <div>1–12 <span data-i18n="common.of"></span> <bdi>1,247</bdi></div>
+    <div class="pages">
+      <button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-chevron-left icon-flip"></i></button>
+      <button class="btn btn-sm btn-primary">1</button>
+      <button class="btn btn-sm btn-ghost">2</button>
+      <button class="btn btn-sm btn-ghost">3</button>
+      <span class="text-muted">…</span>
+      <button class="btn btn-sm btn-ghost">50</button>
+      <button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-chevron-right icon-flip"></i></button>
+    </div>
+  </div>
+</section>
+</main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script><script>
+function gradeName(code,lang){ const g = SMS.data.grades.find(x=>x.code===code); return lang==='ar'?g.nameAr:g.nameEn; }
+function renderRows(){
+  const lang = window.SMS_LANG || 'ar';
+  const tbody = document.getElementById('students-tbody');
+  tbody.innerHTML = SMS.data.students.map(s=>`
+    <tr>
+      <td><label class="form-check"><input type="checkbox" class="row-cb"><span class="check-box"></span></label></td>
+      <td class="mono"><bdi>${s.code}</bdi></td>
+      <td><div class="user-cell">${SMS.avatarFor(s,'sm')}<div class="name"><bdi>${lang==='ar'?s.nameAr:s.nameEn}</bdi><span class="secondary"><bdi>${lang==='ar'?s.nameEn:s.nameAr}</bdi></span></div></div></td>
+      <td>${s.gender==='M'? (lang==='ar'?'ذكر':'M') : (lang==='ar'?'أنثى':'F')}</td>
+      <td>${gradeName(s.grade,lang)}</td><td>${s.cls}</td><td>${s.section}</td>
+      <td class="mono"><bdi dir="ltr">${s.dob}</bdi></td>
+      <td class="mono"><bdi dir="ltr">${s.mobile}</bdi></td>
+      <td><span class="badge ${s.status==='active'?'badge-success':'badge-neutral'} badge-dot"><span data-i18n="common.${s.status}"></span></span></td>
+      <td class="col-actions">
+        <a class="btn btn-icon btn-sm btn-ghost" title="View" href="student-profile.html"><i class="bi bi-eye"></i></a>
+        <a class="btn btn-icon btn-sm btn-ghost" title="Edit" href="student-edit.html"><i class="bi bi-pencil"></i></a>
+        <button class="btn btn-icon btn-sm btn-ghost" title="More"><i class="bi bi-three-dots-vertical"></i></button>
+      </td>
+    </tr>`).join('');
+  SMS.applyDom();
+}
+renderRows();
+window.addEventListener('smsLangChanged', renderRows);
+
+const bulkBar = document.getElementById('bulk-bar');
+const selCount = document.getElementById('sel-count');
+function refreshBulk(){
+  const checked = document.querySelectorAll('.row-cb:checked').length;
+  selCount.textContent = checked;
+  bulkBar.classList.toggle('hidden', checked === 0);
+}
+document.getElementById('students-tbody').addEventListener('change', refreshBulk);
+document.getElementById('sel-all').addEventListener('change', e=>{
+  document.querySelectorAll('.row-cb').forEach(cb=> cb.checked = e.target.checked);
+  refreshBulk();
+});
+document.getElementById('bulk-clear').addEventListener('click', ()=>{
+  document.querySelectorAll('.row-cb, #sel-all').forEach(cb=> cb.checked = false);
+  refreshBulk();
+});
+</script></body></html>

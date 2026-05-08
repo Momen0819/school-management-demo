@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>My Day — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header">
+  <div><h1 data-i18n="tdash.title"></h1><div class="subtitle" data-i18n="tdash.subtitle"></div></div>
+  <div class="page-actions"><a class="btn btn-primary" href="marks-context.html"><i class="bi bi-clipboard-data"></i><span data-i18n="dash.quick.marks"></span></a></div>
+</div>
+<div class="grid-3">
+  <div class="card card-stat lift"><div class="stat-row"><div><div class="stat-label" data-i18n="tdash.kpi.subjects"></div><div class="stat-value">3</div></div><div class="stat-icon"><i class="bi bi-book"></i></div></div></div>
+  <div class="card card-stat lift"><div class="stat-row"><div><div class="stat-label" data-i18n="tdash.kpi.classes"></div><div class="stat-value">5</div></div><div class="stat-icon" style="background:var(--c-info-bg);color:var(--c-info-text)"><i class="bi bi-grid-3x3-gap"></i></div></div></div>
+  <div class="card card-stat lift"><div class="stat-row"><div><div class="stat-label" data-i18n="tdash.kpi.pending"></div><div class="stat-value text-warning">12</div></div><div class="stat-icon" style="background:var(--c-warning-bg);color:var(--c-warning-text)"><i class="bi bi-hourglass-split"></i></div></div></div>
+</div>
+<section class="card">
+  <header class="card-header"><h3 class="card-title" data-i18n="tdash.pending"></h3><span class="badge badge-warning" data-i18n="tdash.due"></span></header>
+  <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="tdash.class"></th><th data-i18n="teachers.subject"></th><th data-i18n="tdash.exam"></th><th data-i18n="tdash.missing"></th><th data-i18n="tdash.deadline"></th><th></th></tr></thead><tbody>
+    <tr><td><b data-i18n="options.class.6a"></b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td><b class="mono">3</b></td><td data-i18n="time.2d"></td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html"><span data-i18n="tdash.enter"></span></a></td></tr><tr><td><b data-i18n="options.class.6b"></b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td><b class="mono">5</b></td><td data-i18n="time.3d"></td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html"><span data-i18n="tdash.enter"></span></a></td></tr><tr><td><b data-i18n="options.class.5a"></b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.quiz"></td><td><b class="mono">0</b></td><td>—</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html"><span data-i18n="tdash.enter"></span></a></td></tr><tr><td><b data-i18n="options.class.4a"></b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.quiz"></td><td><b class="mono">4</b></td><td data-i18n="time.5d"></td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html"><span data-i18n="tdash.enter"></span></a></td></tr><tr><td><b data-i18n="options.class.3a"></b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.quiz"></td><td><b class="mono">—</b></td><td>—</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html"><span data-i18n="tdash.enter"></span></a></td></tr>
+  </tbody></table></div>
+</section>
+<section class="card">
+  <header class="card-header"><h3 class="card-title" data-i18n="tdash.classes"></h3></header>
+  <div class="card-body"><div class="grid-3">
+    <div class="card lift" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="options.class.6a">Class 6A</b><span class="badge badge-primary" data-i18n="options.subj.math"></span></div>
+      <div class="text-muted text-sm" style="margin-top:6px"><bdi>28</bdi> <span data-i18n="tdash.studentsCount"></span></div>
+      <a href="student-profile.html" class="text-sm" style="display:inline-block;margin-top:8px"><span data-i18n="tdash.roster"></span></a>
+    </div><div class="card lift" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="options.class.6b">Class 6B</b><span class="badge badge-primary" data-i18n="options.subj.math"></span></div>
+      <div class="text-muted text-sm" style="margin-top:6px"><bdi>26</bdi> <span data-i18n="tdash.studentsCount"></span></div>
+      <a href="student-profile.html" class="text-sm" style="display:inline-block;margin-top:8px"><span data-i18n="tdash.roster"></span></a>
+    </div><div class="card lift" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="options.class.5a">Class 5A</b><span class="badge badge-primary" data-i18n="options.subj.math"></span></div>
+      <div class="text-muted text-sm" style="margin-top:6px"><bdi>30</bdi> <span data-i18n="tdash.studentsCount"></span></div>
+      <a href="student-profile.html" class="text-sm" style="display:inline-block;margin-top:8px"><span data-i18n="tdash.roster"></span></a>
+    </div><div class="card lift" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="options.class.4a">Class 4A</b><span class="badge badge-primary" data-i18n="options.subj.math"></span></div>
+      <div class="text-muted text-sm" style="margin-top:6px"><bdi>24</bdi> <span data-i18n="tdash.studentsCount"></span></div>
+      <a href="student-profile.html" class="text-sm" style="display:inline-block;margin-top:8px"><span data-i18n="tdash.roster"></span></a>
+    </div><div class="card lift" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="options.class.3a">Class 3A</b><span class="badge badge-primary" data-i18n="options.subj.math"></span></div>
+      <div class="text-muted text-sm" style="margin-top:6px"><bdi>22</bdi> <span data-i18n="tdash.studentsCount"></span></div>
+      <a href="student-profile.html" class="text-sm" style="display:inline-block;margin-top:8px"><span data-i18n="tdash.roster"></span></a>
+    </div>
+  </div></div>
+</section>
+</main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

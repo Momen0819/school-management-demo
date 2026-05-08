@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head><body class="theme-parent" data-portal="parent"><div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="pdash.greeting"></h1><div class="subtitle" data-i18n="pdash.subtitle"></div></div></div>
+<section class="card child-switcher"><div class="cs-row">
+  <div class="cs-child active"><div class="avatar avatar-lg avatar-color-c">أ</div><div><bdi>Ahmed Mohamed Ali</bdi><div class="text-muted text-sm"><span data-i18n="options.stage.primary"></span> - <span data-i18n="options.class.6a"></span></div></div><i class="bi bi-check-circle-fill text-success"></i></div>
+  <div class="cs-child"><div class="avatar avatar-lg avatar-color-d">م</div><div><bdi>Mariam Mohamed Ali</bdi><div class="text-muted text-sm"><span data-i18n="options.stage.primary"></span> - <span data-i18n="options.class.3b"></span></div></div></div>
+  <button class="btn btn-ghost"><i class="bi bi-plus-lg"></i></button>
+</div></section>
+<div class="grid-3">
+  <div class="card card-stat"><div class="stat-row"><div><div class="stat-label" data-i18n="pdash.gpa"></div><div class="stat-value mono">3.7 / 4.0</div></div><div class="stat-icon" style="background:var(--c-success-bg);color:var(--c-success-text)"><i class="bi bi-trophy"></i></div></div></div>
+  <div class="card card-stat"><div class="stat-row"><div><div class="stat-label" data-i18n="pdash.attendance"></div><div class="stat-value mono">96%</div></div><div class="stat-icon"><i class="bi bi-calendar-check"></i></div></div></div>
+  <div class="card card-stat"><div class="stat-row"><div><div class="stat-label" data-i18n="pdash.rank"></div><div class="stat-value mono">6 / 28</div></div><div class="stat-icon" style="background:var(--c-info-bg);color:var(--c-info-text)"><i class="bi bi-bar-chart"></i></div></div></div>
+</div>
+<div class="grid-2">
+  <section class="card"><header class="card-header"><h3 class="card-title" data-i18n="pdash.recentMarks"></h3><a class="btn btn-ghost btn-sm" href="child-marks.html" data-i18n="common.viewAll"></a></header>
+    <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="teachers.subject"></th><th data-i18n="tdash.exam"></th><th data-i18n="pdash.score"></th><th data-i18n="pdash.grade"></th></tr></thead><tbody>
+      <tr><td data-i18n="options.subj.arabic"></td><td data-i18n="tdash.exam.mid"></td><td class="mono">92</td><td><span class="badge badge-success">A</span></td></tr><tr><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td class="mono">78</td><td><span class="badge badge-primary">B+</span></td></tr><tr><td data-i18n="options.subj.english"></td><td data-i18n="tdash.exam.mid"></td><td class="mono">85</td><td><span class="badge badge-success">A-</span></td></tr><tr><td data-i18n="options.subj.science"></td><td data-i18n="tdash.exam.quiz"></td><td class="mono">45/50</td><td><span class="badge badge-success">A</span></td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="card"><header class="card-header"><h3 class="card-title" data-i18n="nav.bell"></h3><a class="btn btn-ghost btn-sm" href="notifications.html" data-i18n="common.viewAll"></a></header>
+    <ul class="list-rows" style="margin:0">
+      <li><div><b data-i18n="pdash.notif1"></b><div class="text-xs text-muted" data-i18n="time.today"></div></div><a class="btn btn-secondary btn-sm" href="child-reports.html" data-i18n="common.open"></a></li>
+      <li><div><b data-i18n="pdash.notif2"></b><div class="text-xs text-muted" data-i18n="time.yesterday"></div></div><a class="btn btn-ghost btn-sm" href="child-marks.html" data-i18n="common.open"></a></li>
+      <li><div><b data-i18n="pdash.notif3"></b><div class="text-xs text-muted" data-i18n="time.2d"></div></div></li>
+      <li><div><b data-i18n="pdash.notif4"></b><div class="text-xs text-muted" data-i18n="time.3d"></div></div></li>
+    </ul>
+  </section>
+</div></main></div><script src="../assets/js/i18n.js"></script><script src="../assets/js/mock-data.js"></script><script src="../assets/js/components.js"></script><script src="../assets/js/shell.js"></script></body></html>

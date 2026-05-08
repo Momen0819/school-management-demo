@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Roles — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header">
+  <div><h1 data-i18n="roles.title"></h1><div class="subtitle" data-i18n="roles.desc"></div></div>
+  <div class="page-actions"><button class="btn btn-primary"><i class="bi bi-plus-lg"></i> <span data-i18n="roles.new"></span></button></div>
+</div>
+<div class="form-tabs"><a class="tab" href="users.html" data-i18n="users.tab.users"></a><a class="tab active" href="roles.html" data-i18n="users.tab.roles"></a><a class="tab" href="policies.html" data-i18n="users.tab.policy"></a></div>
+<div class="grid-3-1">
+<section class="card">
+  <header class="card-header"><h3 class="card-title" data-i18n="roles.matrix"></h3>
+    <div class="card-actions" style="display:flex;gap:6px"><select class="form-select" style="width:auto;height:32px;font-size:12px"><option data-i18n="roles.mod.all"></option><option data-i18n="roles.mod.students"></option><option data-i18n="roles.mod.marks"></option><option data-i18n="roles.mod.reports"></option></select></div>
+  </header>
+  <div class="table-wrap"><table class="table-data perm-matrix"><thead><tr>
+    <th data-i18n="roles.perm"></th>
+    <th data-i18n="users.role.super"></th><th data-i18n="users.role.admin"></th><th data-i18n="users.role.teacher"></th><th data-i18n="users.role.registrar"></th><th data-i18n="users.role.parent"></th>
+  </tr></thead><tbody>
+  <tr class="row-group-head"><td colspan="6"><b data-i18n="roles.mod.students"></b></td></tr><tr><td data-i18n="roles.viewStudents"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.createStudents"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.editStudents"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.deleteStudents"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr class="row-group-head"><td colspan="6"><b data-i18n="roles.mod.marks"></b></td></tr><tr><td data-i18n="roles.enterMarks"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.submitMarks"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.overrideMarks"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr class="row-group-head"><td colspan="6"><b data-i18n="roles.mod.reports"></b></td></tr><tr><td data-i18n="roles.generateReports"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td></tr><tr><td data-i18n="roles.sendToParents"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr class="row-group-head"><td colspan="6"><b data-i18n="settings.tab.system"></b></td></tr><tr><td data-i18n="roles.manageUsers"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-circle-half text-warning"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.viewAudit"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr><tr><td data-i18n="roles.configSchool"></td><td><i class="bi bi-check-circle-fill text-success"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td><td><i class="bi bi-dash-circle text-muted"></i></td></tr>
+  </tbody></table></div>
+  <div class="card-footer"><span class="legend"><span><i class="bi bi-check-circle-fill text-success"></i> <span data-i18n="roles.legend.full"></span></span><span><i class="bi bi-circle-half text-warning"></i> <span data-i18n="roles.legend.own"></span></span><span><i class="bi bi-dash-circle text-muted"></i> <span data-i18n="roles.legend.none"></span></span></span></div>
+</section>
+<section class="card">
+  <header class="card-header"><h3 class="card-title" data-i18n="users.tab.roles"></h3></header>
+  <div class="card-body" style="padding:0">
+    <ul class="list-rows">
+      <li><div><b data-i18n="users.role.super"></b><div class="text-xs text-muted"><bdi>3</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-primary" data-i18n="users.role"></span></li><li><div><b data-i18n="users.role.admin"></b><div class="text-xs text-muted"><bdi>5</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-primary" data-i18n="users.role"></span></li><li><div><b data-i18n="users.role.teacher"></b><div class="text-xs text-muted"><bdi>64</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-neutral" data-i18n="users.role"></span></li><li><div><b data-i18n="users.role.registrar"></b><div class="text-xs text-muted"><bdi>2</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-info" data-i18n="users.role"></span></li><li><div><b data-i18n="users.role.parent"></b><div class="text-xs text-muted"><bdi>842</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-neutral" data-i18n="users.role"></span></li><li><div><b data-i18n="users.role.reportsManager"></b><div class="text-xs text-muted"><bdi>2</bdi> <span data-i18n="nav.users"></span></div></div><span class="badge badge-info" data-i18n="users.role"></span></li>
+    </ul>
+  </div>
+</section>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

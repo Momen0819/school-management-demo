@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>My profile</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1>My profile</h1><div class="subtitle">Your personal account settings</div></div><div class="page-actions"><button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button></div></div>
+<div class="form-tabs"><a class="tab" href="settings-school.html">School</a><a class="tab" href="settings-system.html">System</a><a class="tab" href="settings-audit.html">Audit log</a><a class="tab active" href="settings-profile.html">My profile</a></div>
+<div class="grid-3-1">
+<section class="card"><header class="card-header"><h3 class="card-title">Account</h3></header><div class="card-body"><div class="form-grid form-grid-2">
+  <div class="form-field"><label class="form-label">Display name</label><input class="form-control" value="Ahmed Abdelrahman"></div>
+  <div class="form-field"><label class="form-label">Email</label><input class="form-control" dir="ltr" value="a.abdelrahman@school.eg"></div>
+  <div class="form-field"><label class="form-label">Mobile</label><input class="form-control mono" dir="ltr" value="+20 100 111 2222"></div>
+  <div class="form-field"><label class="form-label">Role</label><input class="form-control" value="Super admin" readonly></div>
+  <div class="form-field"><label class="form-label">Preferred language</label><select class="form-select"><option>Arabic</option><option>English</option></select></div>
+  <div class="form-field"><label class="form-label">Theme</label><select class="form-select"><option>Auto</option><option>Light</option><option>Dark</option></select></div>
+</div></div></section>
+<aside class="section-stack">
+  <section class="card"><header class="card-header"><h3 class="card-title">Security</h3></header><div class="card-body" style="padding-top:8px">
+    <a class="btn btn-secondary btn-block" href="auth-change-password.html"><i class="bi bi-key"></i> Change password</a>
+    <button class="btn btn-secondary btn-block" style="margin-top:8px"><i class="bi bi-shield-lock"></i> Enable 2FA</button>
+    <hr><div class="text-xs text-muted">Active sessions</div>
+    <div style="margin-top:8px"><b>Chrome on macOS</b><div class="text-xs text-muted">Cairo - now</div></div>
+    <div style="margin-top:8px"><b>iPhone Safari</b><div class="text-xs text-muted">Cairo - 2h ago</div></div>
+    <button class="btn btn-ghost btn-sm btn-block text-danger" style="margin-top:8px">Sign out all other sessions</button>
+  </div></section>
+</aside>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

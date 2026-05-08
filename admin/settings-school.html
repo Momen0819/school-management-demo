@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>School settings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="settings.title"></h1><div class="subtitle" data-i18n="settings.desc"></div></div><div class="page-actions"><button class="btn btn-primary"><i class="bi bi-check-lg"></i> <span data-i18n="common.save"></span></button></div></div>
+<div class="form-tabs"><a class="tab active" href="settings-school.html" data-i18n="settings.tab.school"></a><a class="tab" href="settings-system.html" data-i18n="settings.tab.system"></a><a class="tab" href="settings-audit.html" data-i18n="profile.tabs.audit"></a><a class="tab" href="settings-profile.html" data-i18n="settings.tab.profile"></a></div>
+<div class="grid-2">
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="settings.identity"></h3></header><div class="card-body"><div class="form-grid form-grid-2">
+  <div class="form-field"><label class="form-label" data-i18n="common.nameAr"></label><input class="form-control" lang="ar" value="مدرسة الأندلس الدولية"></div>
+  <div class="form-field"><label class="form-label" data-i18n="common.nameEn"></label><input class="form-control" value="Al-Andalus International School"></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.code"></label><input class="form-control mono" value="AND-CAI-001" readonly></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.license"></label><input class="form-control mono" value="MOE-2018-44521"></div>
+  <div class="form-field form-field-full"><label class="form-label" data-i18n="common.address"></label><input class="form-control" value="9 Road 9, Maadi, Cairo, Egypt"></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.phone"></label><input class="form-control mono" dir="ltr" value="+20 2 2358 1100"></div>
+  <div class="form-field"><label class="form-label" data-i18n="common.email"></label><input class="form-control" dir="ltr" value="info@alandalus.edu.eg"></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="settings.branding"></h3></header><div class="card-body">
+  <div class="upload-row"><div class="upload-photo upload-square"><b>A</b></div><div class="upload-actions"><button class="btn btn-secondary"><i class="bi bi-upload"></i> <span data-i18n="settings.uploadLogo"></span></button><div class="form-hint" data-i18n="settings.logoHint"></div></div></div>
+  <hr style="margin:18px 0">
+  <div class="form-grid form-grid-2">
+    <div class="form-field"><label class="form-label" data-i18n="settings.color.primary"></label><div class="color-swatch"><div class="swatch" style="background:#1E3A8A"></div><input class="form-control mono" value="#1E3A8A" dir="ltr"></div></div>
+    <div class="form-field"><label class="form-label" data-i18n="settings.color.accent"></label><div class="color-swatch"><div class="swatch" style="background:#0EA5E9"></div><input class="form-control mono" value="#0EA5E9" dir="ltr"></div></div>
+  </div>
+</div></section>
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="settings.academic"></h3></header><div class="card-body"><div class="form-grid form-grid-2">
+  <div class="form-field"><label class="form-label" data-i18n="settings.activeYear"></label><select class="form-select"><option selected>2025-2026</option><option>2024-2025</option></select></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.yearStart"></label><input class="form-control" type="date" value="2025-09-01"></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.yearEnd"></label><input class="form-control" type="date" value="2026-06-30"></div>
+  <div class="form-field"><label class="form-label" data-i18n="settings.termSys"></label><select class="form-select"><option data-i18n="settings.twoTerms"></option><option data-i18n="settings.threeTerms" selected></option></select></div>
+</div></div></section>
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="settings.stages"></h3></header><div class="card-body" style="padding-top:8px">
+  <div class="setting"><div><b data-i18n="options.stage.primary"></b><div class="text-xs text-muted" data-i18n="settings.grades16"></div></div><span class="badge badge-success" data-i18n="common.active"></span></div>
+  <div class="setting"><div><b data-i18n="settings.prep"></b><div class="text-xs text-muted" data-i18n="settings.grades79"></div></div><span class="badge badge-success" data-i18n="common.active"></span></div>
+  <div class="setting"><div><b data-i18n="settings.sec"></b><div class="text-xs text-muted" data-i18n="settings.grades1012"></div></div><span class="badge badge-success" data-i18n="common.active"></span></div>
+</div></section>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

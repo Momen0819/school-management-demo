@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>School Management — Design Catalog</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/rtl.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<style>
+  body{background:var(--c-bg)}
+  .cat-hero{background:linear-gradient(135deg,var(--c-primary) 0%,var(--c-primary-hover) 100%);color:#fff;padding:48px 32px 64px}
+  .cat-hero h1{font-size:32px;margin:0 0 8px;font-weight:800}
+  .cat-hero p{margin:0;opacity:.9;font-size:15px;max-width:680px}
+  .cat-stats{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap}
+  .cat-stats .stat{font-size:13px;opacity:.85}
+  .cat-stats .stat b{display:block;font-size:24px;font-weight:700;opacity:1;margin-bottom:2px}
+  .cat-toolbar{background:var(--c-surface);border-bottom:1px solid var(--c-border);padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .cat-toolbar .form-control,.cat-toolbar .form-select{height:36px}
+  .cat-section{padding:32px 24px 8px}
+  .cat-section h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--c-text-muted);margin:0 0 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .cat-section h2::after{content:"";flex:1;height:1px;background:var(--c-border)}
+  .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .catalog-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .catalog-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -12px rgba(15,42,75,.18);border-color:var(--c-primary-200,#cfe1f5)}
+  .catalog-thumb{display:block;height:200px;overflow:hidden;position:relative;background:var(--c-bg-alt);border-bottom:1px solid var(--c-border)}
+  .catalog-thumb iframe{position:absolute;top:0;left:0;width:333%;height:333%;border:0;transform:scale(.3);transform-origin:top left;pointer-events:none;background:#fff}
+  .catalog-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.04));pointer-events:none}
+  .catalog-meta{padding:14px 16px 8px;flex:1}
+  .catalog-meta .name{font-size:15px;font-weight:600;color:var(--c-text);margin-bottom:4px}
+  .catalog-meta .path{font-size:11px;color:var(--c-text-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .catalog-foot{padding:8px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .badge-portal-admin{background:#e8f0fb;color:var(--c-primary)}
+  .badge-portal-parent{background:#e6f6f1;color:var(--c-success)}
+  .badge-portal-shared{background:#f1f3f5;color:#6c757d}
+  .lang-toggle button{background:transparent;border:1px solid var(--c-border);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--c-text-muted)}
+  .lang-toggle button.active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+  .empty{text-align:center;padding:60px 20px;color:var(--c-text-muted)}
+  .empty i{font-size:42px;display:block;margin-bottom:8px;opacity:.5}
+</style>
+</head>
+<body class="theme-admin" data-portal="catalog">
+  <header class="cat-hero">
+    <div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">
+      <div style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;backdrop-filter:blur(10px)">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+      <div style="flex:1;min-width:280px">
+        <h1 data-i18n-ar="نظام إدارة المدارس — كتالوج التصميم" data-i18n-en="School Management — Design Catalog">نظام إدارة المدارس — كتالوج التصميم</h1>
+        <p data-i18n-ar="نسخة v1 — جميع الشاشات التي تم تصميمها للمشروع. اضغط على أي بطاقة لفتح الشاشة بحجم كامل." data-i18n-en="v1 — All screens designed for the project. Click any card to open it full-size.">نسخة v1 — جميع الشاشات التي تم تصميمها للمشروع. اضغط على أي بطاقة لفتح الشاشة بحجم كامل.</p>
+        <div class="cat-stats">
+          <div class="stat"><b id="stat-total">—</b><span data-i18n-ar="إجمالي الشاشات" data-i18n-en="Total screens">إجمالي الشاشات</span></div>
+          <div class="stat"><b id="stat-admin">—</b><span data-i18n-ar="بوابة الإدارة" data-i18n-en="Admin portal">بوابة الإدارة</span></div>
+          <div class="stat"><b id="stat-parent">—</b><span data-i18n-ar="بوابة ولي الأمر" data-i18n-en="Parent portal">بوابة ولي الأمر</span></div>
+          <div class="stat"><b id="stat-modules">—</b><span data-i18n-ar="وحدات وظيفية" data-i18n-en="Modules">وحدات وظيفية</span></div>
+        </div>
+        <div style="margin-top:24px">
+          <a href="workflow.html" class="btn" style="background:#fff; color:var(--c-primary); font-weight:700; padding:10px 20px; border-radius:10px; text-decoration:none; display:inline-flex; align-items:center; gap:8px">
+            <i class="bi bi-diagram-3"></i> عرض دليل سير العمل (Workflow)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cat-toolbar">
+    <div style="position:relative;flex:1;min-width:240px;max-width:380px">
+      <i class="bi bi-search" style="position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--c-text-muted);font-size:14px"></i>
+      <input id="cat-search" class="form-control" placeholder="ابحث عن شاشة..." style="padding-inline-start:36px">
+    </div>
+    <select id="cat-portal" class="form-select" style="width:auto">
+      <option value="" data-i18n-ar="كل البوابات" data-i18n-en="All portals">كل البوابات</option>
+      <option value="admin" data-i18n-ar="الإدارة" data-i18n-en="Admin">الإدارة</option>
+      <option value="parent" data-i18n-ar="ولي الأمر" data-i18n-en="Parent">ولي الأمر</option>
+      <option value="shared" data-i18n-ar="مشترك" data-i18n-en="Shared">مشترك</option>
+    </select>
+    <select id="cat-module" class="form-select" style="width:auto">
+      <option value="" data-i18n-ar="كل الوحدات" data-i18n-en="All modules">كل الوحدات</option>
+    </select>
+    <span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
+      <span class="lang-toggle" style="display:flex;gap:4px">
+        <button data-lang="ar" class="active">عربي</button>
+        <button data-lang="en">EN</button>
+      </span>
+    </span>
+  </div>
+
+  <main id="cat-main" style="padding:8px 24px 48px">
+    <div id="cat-body"></div>
+  </main>
+
+<script>
+const PAGES = [
+  // Admin auth
+  ['admin/login.html','auth','admin','تسجيل دخول الإدارة','Admin Login'],
+  ['admin/forgot-password.html','auth','admin','استعادة كلمة المرور','Forgot Password'],
+  ['admin/reset-password.html','auth','admin','تعيين كلمة مرور جديدة','Reset Password'],
+  ['admin/access-denied.html','auth','admin','الوصول مرفوض','Access Denied'],
+  // Dashboards
+  ['admin/dashboard.html','dashboard','admin','لوحة تحكم الإدارة','Admin Dashboard'],
+  ['admin/teacher-dashboard.html','dashboard','admin','يومي — المعلم','Teacher Day'],
+  // Users & Roles
+  ['admin/users.html','users','admin','المستخدمون','Users'],
+  ['admin/roles.html','users','admin','الأدوار','Roles'],
+  ['admin/policies.html','users','admin','السياسات','Policies'],
+  // Students
+  ['admin/students-list.html','students','admin','الطلاب','Students List'],
+  ['admin/student-create.html','students','admin','إضافة طالب — الخطوة 1','Add Student — Step 1'],
+  ['admin/student-create-step2.html','students','admin','إضافة طالب — الخطوة 2','Add Student — Step 2'],
+  ['admin/student-create-step3.html','students','admin','إضافة طالب — الخطوة 3','Add Student — Step 3'],
+  ['admin/student-create-step4.html','students','admin','إضافة طالب — المراجعة','Add Student — Review'],
+  ['admin/student-profile.html','students','admin','ملف الطالب','Student Profile'],
+  ['admin/student-edit.html','students','admin','تعديل بيانات طالب','Edit Student'],
+  // Enrollment
+  ['admin/enroll-hub.html','enrollment','admin','مركز التسجيل','Enrollment Hub'],
+  ['admin/enroll-single.html','enrollment','admin','تسجيل فردي','Single Enrollment'],
+  ['admin/enroll-bulk.html','enrollment','admin','تسجيل جماعي','Bulk Enrollment'],
+  ['admin/enroll-rollover.html','enrollment','admin','الترحيل السنوي','Year Roll-over'],
+  ['admin/enroll-transfer.html','enrollment','admin','نقل الطلاب','Transfer'],
+  // Teachers
+  ['admin/teachers-list.html','teachers','admin','المعلمون','Teachers'],
+  ['admin/teacher-edit.html','teachers','admin','تعديل معلم','Edit Teacher'],
+  ['admin/teacher-assignments.html','teachers','admin','تعيينات المعلم','Teacher Assignments'],
+  // Marks
+  ['admin/marks-context.html','marks','admin','اختيار سياق الدرجات','Marks Context'],
+  ['admin/marks-grid.html','marks','admin','شبكة الدرجات','Marks Grid'],
+  // Reports
+  ['admin/reports-hub.html','reports','admin','مركز التقارير','Reports Hub'],
+  ['admin/reports-report-card.html','reports','admin','كشف الدرجات','Report Card'],
+  ['admin/reports-transcript.html','reports','admin','البيان السنوي','Transcript'],
+  ['admin/reports-my-exports.html','reports','admin','تصديراتي','My Exports'],
+  // Notifications
+  ['admin/notifications-settings.html','notifications','admin','إعدادات الإشعارات','Notification Settings'],
+  ['admin/notifications-templates.html','notifications','admin','قوالب الإشعارات','Templates'],
+  ['admin/notifications-send.html','notifications','admin','إرسال إشعار','Send Notification'],
+  ['admin/notifications-history.html','notifications','admin','سجل الإشعارات','History'],
+  // Settings
+  ['admin/settings-school.html','settings','admin','بيانات المدرسة','School Info'],
+  ['admin/settings-system.html','settings','admin','إعدادات النظام','System Settings'],
+  ['admin/settings-audit.html','settings','admin','سجل المراجعة','Audit Log'],
+  ['admin/settings-profile.html','settings','admin','ملفي الشخصي','My Profile'],
+  // Parent
+  ['parent/login.html','auth','parent','دخول ولي الأمر','Parent Login'],
+  ['parent/forgot-password.html','auth','parent','استعادة كلمة المرور','Forgot Password'],
+  ['parent/reset-password.html','auth','parent','تعيين كلمة مرور','Reset Password'],
+  ['parent/access-denied.html','auth','parent','الوصول مرفوض','Access Denied'],
+  ['parent/dashboard.html','dashboard','parent','لوحة ولي الأمر','Parent Dashboard'],
+  ['parent/child-profile.html','parent','parent','ملف الابن/الابنة','Child Profile'],
+  ['parent/child-marks.html','parent','parent','درجات الابن/الابنة','Child Marks'],
+  ['parent/child-reports.html','parent','parent','تقارير الابن/الابنة','Child Reports'],
+  ['parent/notifications.html','parent','parent','إشعارات ولي الأمر','Notifications'],
+  // Shared / Errors
+  ['workflow.html','dashboard','shared','دليل سير العمل','Workflow Guide'],
+  ['errors/404.html','error','shared','صفحة غير موجودة','404 Not Found'],
+  ['errors/500.html','error','shared','خطأ في الخادم','500 Server Error'],
+  ['errors/maintenance.html','error','shared','وضع الصيانة','Maintenance']
+];
+
+const moduleNames = {
+  ar: { auth:'المصادقة', dashboard:'لوحات التحكم', users:'المستخدمون والصلاحيات', students:'الطلاب', enrollment:'التسجيل', teachers:'المعلمون', marks:'الدرجات', reports:'التقارير', notifications:'الإشعارات', settings:'الإعدادات', parent:'بوابة ولي الأمر', error:'صفحات الخطأ' },
+  en: { auth:'Auth', dashboard:'Dashboards', users:'Users & Permissions', students:'Students', enrollment:'Enrollment', teachers:'Teachers', marks:'Marks', reports:'Reports', notifications:'Notifications', settings:'Settings', parent:'Parent Portal', error:'Error Pages' }
+};
+const moduleOrder = ['auth','dashboard','users','students','enrollment','teachers','marks','reports','notifications','settings','parent','error'];
+const portalLabel = { ar: { admin:'إدارة', parent:'ولي أمر', shared:'مشترك' }, en: { admin:'Admin', parent:'Parent', shared:'Shared' } };
+
+let LANG = 'ar';
+
+const body = document.getElementById('cat-body');
+const search = document.getElementById('cat-search');
+const portalSel = document.getElementById('cat-portal');
+const moduleSel = document.getElementById('cat-module');
+
+// Populate module dropdown
+moduleOrder.forEach(m => {
+  if(!PAGES.some(p=>p[1]===m)) return;
+  const opt = document.createElement('option');
+  opt.value = m;
+  opt.dataset.i18nAr = moduleNames.ar[m];
+  opt.dataset.i18nEn = moduleNames.en[m];
+  opt.textContent = moduleNames.ar[m];
+  moduleSel.appendChild(opt);
+});
+
+// Stats
+document.getElementById('stat-total').textContent = PAGES.length;
+document.getElementById('stat-admin').textContent = PAGES.filter(p=>p[2]==='admin').length;
+document.getElementById('stat-parent').textContent = PAGES.filter(p=>p[2]==='parent').length;
+document.getElementById('stat-modules').textContent = new Set(PAGES.map(p=>p[1])).size;
+
+function render(){
+  const q = (search.value||'').toLowerCase().trim();
+  const p = portalSel.value;
+  const m = moduleSel.value;
+
+  const filtered = PAGES.filter(([href,mod,por,ar,en])=>{
+    if(p && por !== p) return false;
+    if(m && mod !== m) return false;
+    if(q && !(ar.toLowerCase().includes(q) || en.toLowerCase().includes(q) || href.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  body.innerHTML = '';
+  if(!filtered.length){
+    body.innerHTML = `<div class="empty"><i class="bi bi-inbox"></i><div>${LANG==='ar'?'لا توجد شاشات مطابقة':'No matching screens'}</div></div>`;
+    return;
+  }
+
+  // Group by module
+  const groups = {};
+  filtered.forEach(p=>{ (groups[p[1]] = groups[p[1]] || []).push(p); });
+
+  moduleOrder.forEach(mod=>{
+    if(!groups[mod]) return;
+    const sec = document.createElement('section');
+    sec.className = 'cat-section';
+    const grid = document.createElement('div');
+    grid.className = 'catalog-grid';
+    groups[mod].forEach(([href,mo,por,ar,en])=>{
+      const card = document.createElement('a');
+      card.className = 'catalog-card';
+      card.href = href;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.style.textDecoration = 'none';
+      card.innerHTML = `
+        <div class="catalog-thumb"><iframe src="${href}" loading="lazy" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe></div>
+        <div class="catalog-meta">
+          <div class="name">${LANG==='ar'?ar:en}</div>
+          <div class="path">${href}</div>
+        </div>
+        <div class="catalog-foot">
+          <span class="badge badge-portal-${por}">${portalLabel[LANG][por]}</span>
+          <span style="font-size:12px;color:var(--c-primary);font-weight:600">${LANG==='ar'?'فتح':'Open'} <i class="bi bi-arrow-${LANG==='ar'?'left':'right'}-short"></i></span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    sec.innerHTML = `<h2>${moduleNames[LANG][mod]} <span style="font-weight:500;color:var(--c-text-muted);text-transform:none;letter-spacing:0">(${groups[mod].length})</span></h2>`;
+    sec.appendChild(grid);
+    body.appendChild(sec);
+  });
+}
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n-ar]').forEach(el=>{
+    const txt = LANG==='ar' ? el.dataset.i18nAr : el.dataset.i18nEn;
+    if(el.tagName==='OPTION') el.textContent = txt;
+    else if(el.tagName==='INPUT') el.placeholder = txt;
+    else el.textContent = txt;
+  });
+  search.placeholder = LANG==='ar' ? 'ابحث عن شاشة...' : 'Search screens...';
+  document.querySelectorAll('.lang-toggle button').forEach(b=>b.classList.toggle('active', b.dataset.lang===LANG));
+  render();
+}
+
+search.addEventListener('input', render);
+portalSel.addEventListener('change', render);
+moduleSel.addEventListener('change', render);
+document.querySelectorAll('.lang-toggle button').forEach(b=>{
+  b.addEventListener('click', ()=>{ LANG = b.dataset.lang; applyLang(); });
+});
+
+applyLang();
+</script>
+</body>
+</html>

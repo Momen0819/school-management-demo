@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Marks Grid — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<nav class="breadcrumb"><a href="dashboard.html" data-i18n="nav.dashboard"></a><i class="bi bi-chevron-left icon-flip"></i><a href="marks-context.html" data-i18n="nav.marks"></a><i class="bi bi-chevron-left icon-flip"></i><span>6A · <span data-i18n="options.subj.math"></span> · <span data-i18n="tdash.exam.mid"></span></span></nav>
+
+<div class="page-header marks-header">
+  <div>
+    <h1 style="margin-bottom:6px"><span data-i18n="options.subj.math"></span> — <span data-i18n="tdash.exam.mid"></span></h1>
+    <div class="ctx-pills">
+      <span class="pill"><i class="bi bi-mortarboard"></i> <span data-i18n="options.grade6"></span> · 6A</span>
+      <span class="pill"><i class="bi bi-people"></i> 26 <span data-i18n="tdash.studentsCount"></span></span>
+      <span class="pill"><i class="bi bi-calendar3"></i> 2025-2026 · <span data-i18n="pdash.term1"></span></span>
+      <span class="pill"><i class="bi bi-bullseye"></i> Max <bdi class="mono">100</bdi></span>
+    </div>
+  </div>
+  <div class="page-actions">
+    <span id="dirty-state" class="text-muted text-sm"><i class="bi bi-cloud-check"></i> <span data-i18n="marks.savedAgo"></span></span>
+    <button class="btn btn-secondary"><i class="bi bi-upload"></i> <span data-i18n="common.import"></span></button>
+    <button class="btn btn-secondary" id="save-draft"><i class="bi bi-save"></i> <span data-i18n="common.saveDraft"></span></button>
+    <button class="btn btn-primary"><i class="bi bi-send-check"></i> <span data-i18n="marks.submit"></span></button>
+  </div>
+</div>
+
+<section class="card progress-strip">
+  <div class="progress-stat"><div class="text-muted text-xs">Filled</div><div><b><span id="ms-filled">22</span> / 26</b></div></div>
+  <div class="progress-track"><div class="progress-fill" id="ms-progress" style="width:84.6%"></div></div>
+  <div class="progress-stat" style="text-align:end"><div class="text-muted text-xs">Class avg</div><div><b id="ms-avg">76.4</b> / 100</div></div>
+  <div class="progress-stat" style="text-align:end"><div class="text-muted text-xs">Pass rate</div><div><b class="text-success">88.5%</b></div></div>
+</section>
+
+<section class="card">
+  <div class="grid-toolbar">
+    <div class="search input-group" style="max-width:280px"><span class="input-icon"><i class="bi bi-search"></i></span><input class="form-control" data-i18n-placeholder="students.searchPh"></div>
+    <button class="btn btn-secondary btn-sm"><i class="bi bi-keyboard"></i> Shortcuts</button>
+    <div style="flex:1"></div>
+    <div class="legend">
+      <span><span class="legend-dot bg-success"></span> <span data-i18n="parent.passing"></span></span>
+      <span><span class="legend-dot bg-danger"></span> <span data-i18n="parent.failing"></span></span>
+      <span><span class="legend-dot bg-warning"></span> <span data-i18n="common.inactive"></span></span>
+    </div>
+  </div>
+  <div class="table-wrap marks-wrap">
+    <table class="table-data marks-table">
+      <thead>
+        <tr>
+          <th rowspan="2" class="col-num">#</th>
+          <th rowspan="2" class="col-stuname" data-i18n="common.name"></th>
+          <th colspan="4" class="comp-group">Components</th>
+          <th rowspan="2"><span data-i18n="marks.col.total"></span><br><span class="th-meta">/100</span></th>
+          <th rowspan="2">%</th>
+          <th rowspan="2" data-i18n="pdash.grade"></th>
+          <th rowspan="2" data-i18n="common.status"></th>
+          <th rowspan="2"></th>
+        </tr>
+        <tr>
+          <th class="comp">Quiz<br><span class="th-meta">/20</span></th>
+          <th class="comp">HW<br><span class="th-meta">/10</span></th>
+          <th class="comp">Mid<br><span class="th-meta">/40</span></th>
+          <th class="comp">Class<br><span class="th-meta">/30</span></th>
+        </tr>
+      </thead>
+      <tbody id="marks-tbody"></tbody>
+    </table>
+  </div>
+  <div class="card-footer" style="justify-content:space-between">
+    <div class="text-muted text-sm"><i class="bi bi-info-circle"></i> Tab/Enter moves to the next cell · Auto-saved as draft</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary"><i class="bi bi-printer"></i> <span data-i18n="marks.printSheet"></span></button>
+      <button class="btn btn-primary"><i class="bi bi-send-check"></i> <span data-i18n="marks.submit"></span></button>
+    </div>
+  </div>
+</section>
+</main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script><script>
+const ROSTER = [
+  ['STU-2026-0001','أحمد محمد علي','Ahmed Mohamed Ali',[18,9,34,27]],
+  ['STU-2026-0002','سارة حسن محمود','Sara Hassan Mahmoud',[19,10,38,29]],
+  ['STU-2026-0003','يوسف إبراهيم سعد','Youssef Ibrahim Saad',[15,8,28,22]],
+  ['STU-2026-0004','مريم خالد فؤاد','Mariam Khaled Fouad',[20,10,39,30]],
+  ['STU-2026-0005','عمر سامي رشاد','Omar Samy Rashad',[12,6,22,18]],
+  ['STU-2026-0006','نور أحمد ماهر','Nour Ahmed Maher',[17,9,32,26]],
+  ['STU-2026-0007','حسن طارق منصور','Hassan Tarek Mansour',[16,8,30,24]],
+  ['STU-2026-0008','ليلى محمود السيد','Layla Mahmoud Elsayed',[19,10,36,28]],
+  ['STU-2026-0009','كريم وليد فتحي','Kareem Walid Fathi',[null,null,null,null]],
+  ['STU-2026-0010','هنا أيمن عبد الله','Hana Ayman Abdullah',[18,9,33,27]],
+  ['STU-2026-0011','زياد محمد رضا','Ziad Mohamed Reda',[14,7,26,20]],
+  ['STU-2026-0012','ملك حسام شريف','Malak Hossam Sherif',[20,10,40,30]],
+  ['STU-2026-0013','جنى أحمد سامح','Jana Ahmed Sameh',[17,8,32,25]],
+  ['STU-2026-0014','فارس خالد رمزي','Fares Khaled Ramzy',['ABS','ABS','ABS','ABS']],
+  ['STU-2026-0015','تالا عمرو حلمي','Tala Amr Helmy',[19,9,37,29]],
+  ['STU-2026-0016','سيف أيمن نبيل','Seif Ayman Nabil',[16,9,31,24]],
+  ['STU-2026-0017','رنا طارق محسن','Rana Tarek Mohsen',[18,10,35,28]],
+  ['STU-2026-0018','مالك حسن صبحي','Malek Hassan Sobhy',[null,null,null,null]],
+  ['STU-2026-0019','لارا محمد كمال','Lara Mohamed Kamal',[20,10,38,30]],
+  ['STU-2026-0020','يحيى سامح زكي','Yahia Sameh Zaki',[13,7,24,19]],
+  ['STU-2026-0021','جودي وائل عاطف','Judy Wael Atef',[18,9,34,27]],
+  ['STU-2026-0022','آدم محمود راضي','Adam Mahmoud Rady',[15,8,29,23]],
+  ['STU-2026-0023','ميرا أشرف فهمي','Mira Ashraf Fahmy',[19,10,36,28]],
+  ['STU-2026-0024','نادر هاني عبد الرحمن','Nader Hany Abdelrahman',[null,null,null,null]],
+  ['STU-2026-0025','روان كريم نادر','Rawan Kareem Nader',[17,9,33,26]],
+  ['STU-2026-0026','زين أحمد فؤاد','Zein Ahmed Fouad',[14,7,27,21]],
+];
+const MAX = [20,10,40,30];
+
+function gradeLetter(pct){
+  if(pct === null) return {letter:'—',cls:''};
+  if(pct >= 90) return {letter:'A',cls:'badge-success'};
+  if(pct >= 80) return {letter:'B+',cls:'badge-primary'};
+  if(pct >= 70) return {letter:'B',cls:'badge-primary'};
+  if(pct >= 60) return {letter:'C',cls:'badge-info'};
+  if(pct >= 50) return {letter:'D',cls:'badge-warning'};
+  return {letter:'F',cls:'badge-danger'};
+}
+function avatarFor(idx, name){
+  const cls = ['a','b','c','d','e','f'][idx % 6];
+  return '<div class="avatar avatar-sm avatar-color-'+cls+'">' + name.charAt(0) + '</div>';
+}
+
+function rowHTML(s, i){
+  const lang = window.SMS_LANG || 'ar';
+  const isAbsent = s[3][0] === 'ABS';
+  const isEmpty = s[3][0] === null;
+  const total = isAbsent || isEmpty ? null : s[3].reduce((a,b)=>a+b,0);
+  const pct = total === null ? null : (total/100*100);
+  const g = gradeLetter(pct);
+  const status = isAbsent ? '<span class="badge badge-warning badge-dot">Absent</span>'
+                : isEmpty ? '<span class="badge badge-neutral badge-dot">Empty</span>'
+                : pct < 50 ? '<span class="badge badge-danger badge-dot">Fail</span>'
+                : '<span class="badge badge-success badge-dot">Pass</span>';
+  const cellsHTML = s[3].map((v,j)=>{
+    if(v === 'ABS') return '<td class="cell-num cell-absent">ABS</td>';
+    if(v === null) return '<td class="cell-num cell-empty"><input class="cell-input" inputmode="numeric" data-row="'+i+'" data-col="'+j+'" placeholder="—"></td>';
+    return '<td class="cell-num"><input class="cell-input" inputmode="numeric" data-row="'+i+'" data-col="'+j+'" value="'+v+'"></td>';
+  }).join('');
+  return '<tr data-idx="'+i+'">'
+    +'<td class="text-muted mono">'+(i+1)+'</td>'
+    +'<td><div class="user-cell">'+avatarFor(i, lang==='ar'?s[1]:s[2])+'<div class="name"><bdi>'+(lang==='ar'?s[1]:s[2])+'</bdi><span class="secondary mono"><bdi>'+s[0]+'</bdi></span></div></div></td>'
+    +cellsHTML
+    +'<td class="cell-num"><b class="mono">'+(total===null?'—':total)+'</b></td>'
+    +'<td class="cell-num mono">'+(pct===null?'—':pct.toFixed(0)+'%')+'</td>'
+    +'<td class="cell-num">'+(g.letter==='—'?'<span class="text-muted">—</span>':'<span class="badge '+g.cls+'">'+g.letter+'</span>')+'</td>'
+    +'<td>'+status+'</td>'
+    +'<td class="col-actions"><button class="btn btn-icon btn-sm btn-ghost" title="Mark absent"><i class="bi bi-x-circle"></i></button><button class="btn btn-icon btn-sm btn-ghost" title="Note"><i class="bi bi-chat-left-text"></i></button></td>'
+  +'</tr>';
+}
+
+function renderGrid(){
+  const tb = document.getElementById('marks-tbody');
+  tb.innerHTML = ROSTER.map(rowHTML).join('');
+  // Wire keyboard nav
+  const inputs = [...tb.querySelectorAll('.cell-input')];
+  inputs.forEach(inp => {
+    inp.addEventListener('keydown', e=>{
+      const r = +inp.dataset.row, c = +inp.dataset.col;
+      let next;
+      if(e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)){
+        e.preventDefault();
+        const sameCol = inputs.find(x => +x.dataset.row === r+1 && +x.dataset.col === c);
+        next = sameCol || inputs.find(x => +x.dataset.col === c+1);
+      } else if(e.key === 'ArrowDown'){ e.preventDefault(); next = inputs.find(x => +x.dataset.row === r+1 && +x.dataset.col === c); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); next = inputs.find(x => +x.dataset.row === r-1 && +x.dataset.col === c); }
+      else if(e.key === 'ArrowRight'){ const isRTL = document.documentElement.dir === 'rtl'; next = inputs.find(x => +x.dataset.row === r && +x.dataset.col === (isRTL?c-1:c+1)); }
+      else if(e.key === 'ArrowLeft'){ const isRTL = document.documentElement.dir === 'rtl'; next = inputs.find(x => +x.dataset.row === r && +x.dataset.col === (isRTL?c+1:c-1)); }
+      if(next){ next.focus(); next.select(); }
+    });
+    inp.addEventListener('input', ()=>{
+      const r = +inp.dataset.row, c = +inp.dataset.col;
+      let v = parseInt(inp.value,10);
+      if(isNaN(v)){ v = null; }
+      if(v !== null && v > MAX[c]){ v = MAX[c]; inp.value = v; }
+      ROSTER[r][3][c] = v;
+      // Recompute row totals
+      const tr = inp.closest('tr');
+      const row = ROSTER[r][3];
+      const isAbs = row.includes('ABS');
+      const filled = !isAbs && !row.includes(null);
+      const total = filled ? row.reduce((a,b)=>a+b,0) : null;
+      const pct = total===null?null:total;
+      const g = gradeLetter(pct);
+      const cells = tr.querySelectorAll('td');
+      cells[6].innerHTML = '<b class="mono">'+(total===null?'—':total)+'</b>';
+      cells[7].textContent = pct===null?'—':pct.toFixed(0)+'%';
+      cells[8].innerHTML = g.letter==='—'?'<span class="text-muted">—</span>':'<span class="badge '+g.cls+'">'+g.letter+'</span>';
+      cells[9].innerHTML = isAbs ? '<span class="badge badge-warning badge-dot">Absent</span>' : !filled ? '<span class="badge badge-neutral badge-dot">Empty</span>' : pct<50? '<span class="badge badge-danger badge-dot">Fail</span>' : '<span class="badge badge-success badge-dot">Pass</span>';
+      // Dirty state
+      document.getElementById('dirty-state').innerHTML = '<i class="bi bi-cloud-arrow-up text-warning"></i> Unsaved changes…';
+      clearTimeout(window.__dirtyT);
+      window.__dirtyT = setTimeout(()=>{
+        document.getElementById('dirty-state').innerHTML = '<i class="bi bi-cloud-check text-success"></i> Auto-saved';
+        recalcSummary();
+      }, 800);
+    });
+  });
+  recalcSummary();
+}
+function recalcSummary(){
+  let filled = 0, sum = 0, n = 0, pass = 0;
+  ROSTER.forEach(s=>{
+    if(s[3][0] === 'ABS') return;
+    if(s[3].includes(null)) return;
+    filled++;
+    const t = s[3].reduce((a,b)=>a+b,0);
+    sum += t; n++;
+    if(t >= 50) pass++;
+  });
+  document.getElementById('ms-filled').textContent = filled;
+  document.getElementById('ms-progress').style.width = (filled/26*100)+'%';
+  document.getElementById('ms-avg').textContent = n? (sum/n).toFixed(1) : '—';
+}
+renderGrid();
+window.addEventListener('smsLangChanged', renderGrid);
+</script></body></html>

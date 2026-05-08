@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Bulk enrollment — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<nav class="breadcrumb"><a href="enroll-hub.html" data-i18n="nav.breadcrumb.enrollment"></a><i class="bi bi-chevron-left icon-flip"></i><span data-i18n="enroll.bulk.title"></span></nav>
+<div class="page-header"><div><h1 data-i18n="enroll.bulk.title"></h1><div class="subtitle" data-i18n="enroll.bulk.desc"></div></div></div>
+<section class="card"><div class="card-body">
+  <div class="dropzone"><i class="bi bi-cloud-upload"></i><div data-i18n-html="enroll.drop"></div><div class="form-hint" data-i18n="enroll.dropHint"></div><a href="#" class="text-sm" data-i18n="enroll.download"></a></div>
+  <hr style="margin:24px 0">
+  <h3 style="margin-top:0" data-i18n="enroll.preview"></h3>
+  <div class="alert alert-success"><i class="bi bi-check-circle"></i><div data-i18n="enroll.validRows"></div></div>
+  <div class="table-wrap" style="margin-top:12px"><table class="table-data"><thead><tr><th data-i18n="enroll.col.row"></th><th data-i18n="common.name"></th><th data-i18n="wiz.nidPass"></th><th data-i18n="enroll.grade"></th><th data-i18n="enroll.class"></th><th data-i18n="common.status"></th></tr></thead><tbody>
+    <tr><td class="mono">1</td><td>Ahmed Mohamed</td><td class="mono"><bdi dir="ltr">30109150100123</bdi></td><td>G6</td><td>6A</td><td><span class="badge badge-success badge-dot" data-i18n="enroll.status.valid"></span></td></tr><tr><td class="mono">2</td><td>Sara Hassan</td><td class="mono"><bdi dir="ltr">30210220300456</bdi></td><td>G6</td><td>6A</td><td><span class="badge badge-success badge-dot" data-i18n="enroll.status.valid"></span></td></tr><tr><td class="mono">3</td><td>Yousef Saad</td><td class="mono"><bdi dir="ltr">—</bdi></td><td>G5</td><td>5B</td><td><span class="badge badge-warning badge-dot" data-i18n="enroll.status.missing"></span></td></tr><tr><td class="mono">4</td><td>Mariam Khaled</td><td class="mono"><bdi dir="ltr">30111020100789</bdi></td><td>G4</td><td>4A</td><td><span class="badge badge-success badge-dot" data-i18n="enroll.status.valid"></span></td></tr><tr><td class="mono">5</td><td>Omar Samy</td><td class="mono"><bdi dir="ltr">30109150100123</bdi></td><td>G3</td><td>3B</td><td><span class="badge badge-danger badge-dot" data-i18n="enroll.status.duplicate"></span></td></tr>
+  </tbody></table></div>
+</div><div class="card-footer" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" data-i18n="enroll.btn.discard"></button><button class="btn btn-primary"><i class="bi bi-cloud-upload"></i> <span data-i18n="enroll.btn.import"></span></button></div></section></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

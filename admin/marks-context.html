@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Marks · Context — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="marks.title"></h1><div class="subtitle" data-i18n="marks.contextHelp"></div></div></div>
+<section class="card">
+  <div class="card-body">
+    <div class="form-grid form-grid-2">
+      <div class="form-field"><label class="form-label" data-i18n="wiz.year"></label><select class="form-select"><option>2025-2026</option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="parent.semester"></label><select class="form-select"><option data-i18n="pdash.term1"></option><option data-i18n="pdash.term2"></option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="options.stage"></label><select class="form-select"><option data-i18n="options.stage.primary"></option><option data-i18n="options.stage.prep"></option><option data-i18n="options.stage.sec"></option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="students.grade"></label><select class="form-select"><option data-i18n="options.grade4"></option><option data-i18n="options.grade5"></option><option selected data-i18n="options.grade6"></option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="students.class"></label><select class="form-select"><option selected>6A — 28 students</option><option>6B — 26 students</option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="teachers.subject"></label><select class="form-select"><option data-i18n="options.subj.arabic"></option><option selected data-i18n="options.subj.math"></option><option data-i18n="options.subj.english"></option><option data-i18n="options.subj.science"></option></select></div>
+      <div class="form-field"><label class="form-label" data-i18n="tdash.exam"></label><select class="form-select"><option>Quiz 1</option><option selected data-i18n="tdash.exam.mid"></option><option>Quiz 2</option><option data-i18n="pdash.final"></option></select></div>
+      <div class="form-field"><label class="form-label">Max score</label><input class="form-control mono" dir="ltr" value="100" readonly></div>
+    </div>
+  </div>
+  <div class="card-footer" style="justify-content:flex-end;gap:8px">
+    <button class="btn btn-ghost"><span data-i18n="common.reset"></span></button>
+    <a class="btn btn-primary" href="marks-grid.html"><span data-i18n="marks.openGrid"></span> <i class="bi bi-arrow-left icon-flip"></i></a>
+  </div>
+</section>
+
+<section class="card">
+  <header class="card-header"><h3 class="card-title" data-i18n="tdash.pending"></h3></header>
+  <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="students.class"></th><th data-i18n="teachers.subject"></th><th data-i18n="tdash.exam"></th><th data-i18n="common.status"></th><th data-i18n="common.created"></th><th></th></tr></thead><tbody>
+  <tr><td><b>6A</b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td><span class="badge badge-success" data-i18n="marks.submitted"></span></td><td class="text-muted">2h ago</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html" data-i18n="common.open"></a></td></tr><tr><td><b>6B</b></td><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td><span class="badge badge-warning">In progress · 22/26</span></td><td class="text-muted">today</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html" data-i18n="common.open"></a></td></tr><tr><td><b>5A</b></td><td data-i18n="options.subj.math"></td><td>Quiz 2</td><td><span class="badge badge-success" data-i18n="marks.submitted"></span></td><td class="text-muted">yesterday</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html" data-i18n="common.open"></a></td></tr><tr><td><b>4A</b></td><td data-i18n="options.subj.math"></td><td>Quiz 2</td><td><span class="badge badge-warning">In progress · 18/24</span></td><td class="text-muted">yesterday</td><td class="col-actions"><a class="btn btn-sm btn-secondary" href="marks-grid.html" data-i18n="common.open"></a></td></tr>
+  </tbody></table></div>
+</section></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

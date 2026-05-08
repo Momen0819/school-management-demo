@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Send notification</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<div class="page-header"><div><h1 data-i18n="nav.notifications"></h1><div class="subtitle" data-i18n="audience.title"></div></div></div>
+<div class="form-tabs"><a class="tab active" href="notifications-send.html" data-i18n="common.start"></a><a class="tab" href="notifications-templates.html" data-i18n="audience.template"></a><a class="tab" href="notifications-history.html" data-i18n="nav.notifications"></a><a class="tab" href="notifications-settings.html" data-i18n="nav.settings"></a></div>
+<div class="grid-3-1">
+<section class="card"><header class="card-header"><h3 class="card-title" data-i18n="audience.title"></h3></header><div class="card-body"><div class="form-grid">
+  <div class="form-field"><label class="form-label" data-i18n="bulk.send"></label>
+    <div class="seg-control"><label class="form-check"><input type="radio" name="ch" checked><span class="seg-pill">WhatsApp</span></label><label class="form-check"><input type="radio" name="ch"><span class="seg-pill">SMS</span></label><label class="form-check"><input type="radio" name="ch"><span class="seg-pill">In-app</span></label></div>
+  </div>
+  <div class="form-field"><label class="form-label" data-i18n="audience.template"></label><select class="form-select"><option>Custom message</option><option>Term-end report card</option><option>Absence alert</option><option>Parent meeting reminder</option></select></div>
+  <div class="form-field"><label class="form-label" data-i18n="audience.recipients"></label>
+    <div class="chip-input"><span class="chip">Grade 6 - 6A (28) <i class="bi bi-x chip-x"></i></span><span class="chip">Grade 6 - 6B (26) <i class="bi bi-x chip-x"></i></span><input data-i18n-placeholder="common.searchPh"></div>
+    <div class="form-hint">54 parents will receive this message</div>
+  </div>
+  <div class="form-field"><label class="form-label">Subject (in-app only)</label><input class="form-control" placeholder="Optional subject line"></div>
+  <div class="form-field"><label class="form-label" data-i18n="audience.freetext"></label>
+    <textarea class="form-control" rows="6" placeholder="Type your message..." dir="auto">السلام عليكم،
+نود إعلامكم بأن نتائج امتحان منتصف الفصل لطلاب الصف السادس متاحة على بوابة أولياء الأمور.
+يمكنكم تنزيل بطاقة الدرجات من حسابكم.
+شكراً لكم.</textarea>
+    <div class="form-hint" style="display:flex;justify-content:space-between"><span>Variables: {student_name}, {grade}, {class}</span><span class="mono">156 / 1000</span></div>
+  </div>
+  <div class="form-field"><label class="form-label">Schedule</label>
+    <div class="seg-control"><label class="form-check"><input type="radio" name="sc" checked><span class="seg-pill">Send now</span></label><label class="form-check"><input type="radio" name="sc"><span class="seg-pill">Schedule</span></label></div>
+  </div>
+</div></div><div class="card-footer" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" data-i18n="common.cancel"></button><button class="btn btn-secondary"><i class="bi bi-eye"></i> <span data-i18n="audience.preview"></span></button><button class="btn btn-primary"><i class="bi bi-send"></i> <span data-i18n="audience.queue"></span></button></div></section>
+
+<aside class="section-stack">
+  <section class="card"><header class="card-header"><h3 class="card-title">Phone preview</h3></header><div class="card-body" style="padding-top:16px"><div class="wa-preview">
+    <div class="wa-bar"><div class="avatar avatar-sm avatar-color-c">A</div><div><b>Al-Andalus</b><div class="text-xs" style="color:#cfd8dc">online</div></div></div>
+    <div class="wa-body">
+      <div class="wa-bubble">السلام عليكم،<br>نود إعلامكم بأن نتائج امتحان منتصف الفصل لطلاب الصف السادس متاحة على بوابة أولياء الأمور.<br>يمكنكم تنزيل بطاقة الدرجات من حسابكم.<br>شكراً لكم.<div class="wa-meta">10:24 <i class="bi bi-check2-all" style="color:#53bdeb"></i></div></div>
+    </div>
+  </div></div></section>
+  <section class="card"><header class="card-header"><h3 class="card-title">Estimated cost</h3></header><div class="card-body" style="padding-top:8px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="text-muted">Recipients</span><b class="mono">54</b></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="text-muted">Per message</span><b class="mono">EGP 0.18</b></div>
+    <hr>
+    <div style="display:flex;justify-content:space-between"><span><b>Total</b></span><b class="mono">EGP 9.72</b></div>
+  </div></section>
+</aside>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

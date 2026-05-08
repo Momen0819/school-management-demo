@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Report Card</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<nav class="breadcrumb"><a href="reports-hub.html">Reports</a> / <span>Student report card</span></nav>
+<div class="page-header"><div><h1>Student report card</h1><div class="subtitle">Term 1 - 2025-2026</div></div>
+<div class="page-actions"><button class="btn btn-secondary"><i class="bi bi-printer"></i> Print</button><button class="btn btn-secondary"><i class="bi bi-whatsapp"></i> Send to parent</button><button class="btn btn-primary"><i class="bi bi-download"></i> Download PDF</button></div></div>
+<div class="grid-3-1">
+<div class="report-doc">
+  <header class="rc-head">
+    <div class="rc-school"><div class="rc-logo">A</div><div><h2 style="margin:0">Al-Andalus International School</h2><div class="text-muted">2025-2026 - Term 1 Report Card</div></div></div>
+    <div class="rc-stamp">OFFICIAL</div>
+  </header>
+  <section class="rc-info">
+    <dl><dt>Student</dt><dd><b>Ahmed Mohamed Ali</b> <span class="text-muted">/ <bdi>أحمد محمد علي</bdi></span></dd></dl>
+    <dl><dt>Code</dt><dd class="mono">STU-2026-0001</dd></dl>
+    <dl><dt>Grade / Class</dt><dd>Grade 6 - 6A - Section A</dd></dl>
+    <dl><dt>Issued</dt><dd class="mono">15 Nov 2025</dd></dl>
+  </section>
+  <h3>Subject performance</h3>
+  <table class="rc-table"><thead><tr><th>Subject</th><th>Quiz</th><th>HW</th><th>Mid-term</th><th>Class</th><th>Total</th><th>Grade</th></tr></thead><tbody>
+    <tr><td><b>Arabic</b></td><td>18/20</td><td>9/10</td><td>37/40</td><td>28/30</td><td><b>92/100</b></td><td><span class="badge badge-success">A</span></td></tr><tr><td><b>Mathematics</b></td><td>16/20</td><td>8/10</td><td>32/40</td><td>22/30</td><td><b>78/100</b></td><td><span class="badge badge-primary">B+</span></td></tr><tr><td><b>English</b></td><td>17/20</td><td>9/10</td><td>34/40</td><td>25/30</td><td><b>85/100</b></td><td><span class="badge badge-success">A-</span></td></tr><tr><td><b>Science</b></td><td>19/20</td><td>10/10</td><td>35/40</td><td>28/30</td><td><b>92/100</b></td><td><span class="badge badge-success">A</span></td></tr><tr><td><b>Social Studies</b></td><td>14/20</td><td>8/10</td><td>28/40</td><td>21/30</td><td><b>71/100</b></td><td><span class="badge badge-primary">B</span></td></tr><tr><td><b>Religion</b></td><td>19/20</td><td>10/10</td><td>38/40</td><td>29/30</td><td><b>96/100</b></td><td><span class="badge badge-success">A</span></td></tr>
+  </tbody></table>
+  <div class="rc-summary">
+    <div><div class="text-muted text-xs">GPA</div><div class="rc-big mono">3.7 / 4.0</div></div>
+    <div><div class="text-muted text-xs">Average</div><div class="rc-big mono">87%</div></div>
+    <div><div class="text-muted text-xs">Class rank</div><div class="rc-big mono">6 / 28</div></div>
+    <div><div class="text-muted text-xs">Attendance</div><div class="rc-big mono">96%</div></div>
+  </div>
+  <h3>Teacher's note</h3>
+  <p class="rc-note">Ahmed has shown excellent progress this term, especially in Arabic and Religion. He participates actively in class and supports his peers. Encourage continued attention to mathematics problem-solving practice.</p>
+  <footer class="rc-foot"><div><div class="rc-sign-line"></div><div class="text-muted text-xs">Class Teacher</div></div><div><div class="rc-sign-line"></div><div class="text-muted text-xs">Principal</div></div><div><div class="rc-sign-line"></div><div class="text-muted text-xs">Parent / Guardian</div></div></footer>
+</div>
+<aside class="section-stack">
+  <section class="card"><header class="card-header"><h3 class="card-title">Generate options</h3></header><div class="card-body"><div class="form-grid">
+    <div class="form-field"><label class="form-label">Term</label><select class="form-select"><option>Term 1</option><option>Term 2</option></select></div>
+    <div class="form-field"><label class="form-label">Template</label><select class="form-select"><option>Standard</option><option>Bilingual</option></select></div>
+    <div class="form-field"><label class="form-label">Language</label><select class="form-select"><option>Arabic + English</option></select></div>
+  </div></div></section>
+  <section class="card"><header class="card-header"><h3 class="card-title">Bulk generate</h3></header><div class="card-body" style="padding-top:8px"><button class="btn btn-secondary btn-block"><i class="bi bi-files"></i> Generate for class 6A (28)</button></div></section>
+</aside>
+</div></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

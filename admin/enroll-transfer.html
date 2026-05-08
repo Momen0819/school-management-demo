@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Transfer — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack">
+<nav class="breadcrumb"><a href="enroll-hub.html" data-i18n="nav.breadcrumb.enrollment"></a><i class="bi bi-chevron-left icon-flip"></i><span data-i18n="enroll.transfer.title"></span></nav>
+<div class="page-header"><div><h1 data-i18n="enroll.transfer.title"></h1><div class="subtitle" data-i18n="enroll.transfer.desc"></div></div></div>
+<section class="card"><div class="card-body"><div class="form-grid form-grid-2">
+  <div class="form-field"><label class="form-label" data-i18n="enroll.sourceClass"></label><select class="form-select"><option>6A — 28 students</option></select></div>
+  <div class="form-field"><label class="form-label" data-i18n="enroll.targetClass"></label><select class="form-select"><option>6B — 26 students</option></select></div>
+  <div class="form-field form-field-full">
+    <label class="form-label" data-i18n="enroll.studentsToTransfer"></label>
+    <div class="chip-input">
+      <span class="chip">أحمد محمد علي <i class="bi bi-x chip-x"></i></span>
+      <span class="chip">سارة حسن محمود <i class="bi bi-x chip-x"></i></span>
+      <span class="chip">يوسف إبراهيم سعد <i class="bi bi-x chip-x"></i></span>
+      <input data-i18n-placeholder="common.searchPh">
+    </div>
+  </div>
+  <div class="form-field"><label class="form-label" data-i18n="enroll.date"></label><input class="form-control" type="date" value="2025-11-20"></div>
+  <div class="form-field"><label class="form-label" data-i18n="enroll.reason"></label><select class="form-select"><option data-i18n="options.reason.balancing"></option><option data-i18n="options.reason.parent"></option><option data-i18n="options.reason.academic"></option></select></div>
+</div>
+<label class="form-check" style="margin-top:16px"><input type="checkbox" checked><span class="check-box"></span> <span data-i18n="enroll.notify"></span></label>
+</div><div class="card-footer" style="justify-content:flex-end;gap:8px"><button class="btn btn-ghost" data-i18n="common.cancel"></button><button class="btn btn-primary"><i class="bi bi-arrow-left-right icon-flip"></i> <span data-i18n="enroll.btn.transfer"></span></button></div></section></main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>

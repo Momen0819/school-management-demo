@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><title>Dashboard — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app">
+  <main class="content section-stack">
+    <div class="page-header">
+      <div>
+        <h1 data-i18n="dash.title"></h1>
+        <div class="subtitle" data-i18n="dash.greeting"></div>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-secondary"><i class="bi bi-download"></i><span data-i18n="common.export"></span></button>
+        <a class="btn btn-primary" href="student-create.html"><i class="bi bi-plus-lg"></i><span data-i18n="students.add"></span></a>
+      </div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="grid-kpis">
+      <div class="card card-stat lift">
+        <div class="stat-row">
+          <div>
+            <div class="stat-label" data-i18n="dash.kpi.students"></div>
+            <div class="stat-value"><bdi>1,247</bdi></div>
+          </div>
+          <div class="stat-icon"><i class="bi bi-people"></i></div>
+        </div>
+        <div><span class="stat-delta up"><i class="bi bi-arrow-up"></i> 23 <span style="opacity:.7">this term</span></span></div>
+      </div>
+      <div class="card card-stat lift">
+        <div class="stat-row">
+          <div>
+            <div class="stat-label" data-i18n="dash.kpi.teachers"></div>
+            <div class="stat-value"><bdi>64</bdi></div>
+          </div>
+          <div class="stat-icon" style="background:var(--c-info-bg);color:var(--c-info-text)"><i class="bi bi-mortarboard"></i></div>
+        </div>
+        <div class="text-muted text-xs">All active</div>
+      </div>
+      <div class="card card-stat lift">
+        <div class="stat-row">
+          <div>
+            <div class="stat-label" data-i18n="dash.kpi.year"></div>
+            <div class="stat-value mono"><bdi>2025–2026</bdi></div>
+          </div>
+          <div class="stat-icon" style="background:var(--c-success-bg);color:var(--c-success-text)"><i class="bi bi-calendar-week"></i></div>
+        </div>
+        <div class="text-muted text-xs"><bdi>Term 1</bdi> · ends 28 Jan</div>
+      </div>
+      <div class="card card-stat lift">
+        <div class="stat-row">
+          <div>
+            <div class="stat-label" data-i18n="dash.kpi.pending"></div>
+            <div class="stat-value"><bdi>8</bdi></div>
+          </div>
+          <div class="stat-icon" style="background:var(--c-warning-bg);color:var(--c-warning-text)"><i class="bi bi-hourglass-split"></i></div>
+        </div>
+        <div><a href="marks-context.html" class="text-xs">Review now <i class="bi bi-arrow-right icon-flip"></i></a></div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="grid-2">
+      <section class="card">
+        <header class="card-header">
+          <div>
+            <h3 class="card-title" data-i18n="dash.chart.stage"></h3>
+            <div class="card-subtitle text-muted">Distribution across the school</div>
+          </div>
+          <div class="card-actions">
+            <span class="badge badge-primary">2025-2026</span>
+          </div>
+        </header>
+        <div class="card-body">
+          <canvas id="ch-stage" height="180"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <header class="card-header">
+          <div>
+            <h3 class="card-title" data-i18n="dash.chart.grade"></h3>
+            <div class="card-subtitle text-muted">Top 6 grades by enrollment</div>
+          </div>
+          <div class="card-actions">
+            <select class="form-select" style="height:32px;font-size:12px;width:auto">
+              <option>Primary</option><option>Preparatory</option><option>Secondary</option>
+            </select>
+          </div>
+        </header>
+        <div class="card-body">
+          <canvas id="ch-grade" height="180"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- Recent enrollments + sidebar widgets -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px" class="dash-bottom">
+      <section class="card">
+        <header class="card-header">
+          <h3 class="card-title" data-i18n="dash.recent"></h3>
+          <a class="btn btn-ghost btn-sm" href="students-list.html"><span data-i18n="common.viewAll"></span> <i class="bi bi-arrow-right icon-flip"></i></a>
+        </header>
+        <div class="table-wrap">
+          <table class="table-data">
+            <thead>
+              <tr>
+                <th data-i18n="students.code"></th>
+                <th data-i18n="common.name"></th>
+                <th data-i18n="students.grade"></th>
+                <th data-i18n="common.created"></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="section-stack">
+        <section class="card lift">
+          <header class="card-header"><h3 class="card-title" data-i18n="dash.notifWidget"></h3></header>
+          <div class="card-body" style="padding-top:8px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-success badge-dot"><span data-i18n="dash.notif.sent"></span></span><b class="mono">142</b></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-danger badge-dot"><span data-i18n="dash.notif.failed"></span></span><b class="mono">3</b></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-warning badge-dot"><span data-i18n="dash.notif.pending"></span></span><b class="mono">7</b></div>
+              <hr>
+              <a href="notifications-history.html" class="btn btn-secondary btn-sm btn-block"><i class="bi bi-clock-history"></i> History</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-header"><h3 class="card-title" data-i18n="dash.quick"></h3></header>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px;padding-top:8px">
+            <a class="btn btn-secondary" href="student-create.html" style="justify-content:flex-start"><i class="bi bi-person-plus"></i><span data-i18n="dash.quick.add"></span></a>
+            <a class="btn btn-secondary" href="marks-context.html" style="justify-content:flex-start"><i class="bi bi-clipboard-data"></i><span data-i18n="dash.quick.marks"></span></a>
+            <a class="btn btn-secondary" href="notifications-send.html" style="justify-content:flex-start"><i class="bi bi-send"></i><span data-i18n="dash.quick.send"></span></a>
+            <a class="btn btn-secondary" href="reports-hub.html" style="justify-content:flex-start"><i class="bi bi-file-earmark-bar-graph"></i><span data-i18n="dash.quick.reports"></span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<style>
+@media (max-width: 991px){ .dash-bottom { grid-template-columns: 1fr !important; } }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script>
+<script>
+// Recent enrollments table
+const recent = SMS.data.students.slice(0, 7);
+const tbody = document.getElementById('recent-tbody');
+function renderRecent(){
+  const lang = window.SMS_LANG || 'ar';
+  tbody.innerHTML = recent.map(s=>`
+    <tr>
+      <td class="mono"><bdi>${s.code}</bdi></td>
+      <td>
+        <div class="user-cell">
+          ${SMS.avatarFor(s,'sm')}
+          <div class="name"><bdi>${lang==='ar'?s.nameAr:s.nameEn}</bdi><span class="secondary"><bdi>${s.code}</bdi></span></div>
+        </div>
+      </td>
+      <td>${lang==='ar' ? SMS.data.grades.find(g=>g.code===s.grade).nameAr : SMS.data.grades.find(g=>g.code===s.grade).nameEn} · ${s.cls} · ${s.section}</td>
+      <td class="text-muted">${['Today','Today','Yesterday','2 d','3 d','4 d','5 d'][recent.indexOf(s)]}</td>
+      <td class="col-actions"><a class="btn btn-ghost btn-sm btn-icon" href="student-profile.html"><i class="bi bi-eye"></i></a></td>
+    </tr>
+  `).join('');
+}
+renderRecent();
+window.addEventListener('smsLangChanged', renderRecent);
+
+// Charts
+function chartTextColor(){ return getComputedStyle(document.body).getPropertyValue('--c-text-muted').trim(); }
+function chartBorderColor(){ return getComputedStyle(document.body).getPropertyValue('--c-border').trim(); }
+const navy = '#1E3A8A', navyLight = '#3B82F6';
+
+let stageChart, gradeChart;
+function buildCharts(){
+  if(stageChart) stageChart.destroy();
+  if(gradeChart) gradeChart.destroy();
+  const lang = window.SMS_LANG || 'ar';
+  const stageLabels = lang==='ar' ? ['ابتدائي','إعدادي','ثانوي'] : ['Primary','Preparatory','Secondary'];
+  const gradeLabels = lang==='ar' ? ['الأول','الثاني','الثالث','الرابع','الخامس','السادس'] : ['G1','G2','G3','G4','G5','G6'];
+  const primary = getComputedStyle(document.body).getPropertyValue('--c-primary').trim() || navy;
+
+  stageChart = new Chart(document.getElementById('ch-stage'), {
+    type:'bar',
+    data:{ labels: stageLabels, datasets:[{ label:'Students', data:[642,412,193], backgroundColor: primary, borderRadius: 6, barThickness: 38 }]},
+    options: chartOpts(lang)
+  });
+  gradeChart = new Chart(document.getElementById('ch-grade'), {
+    type:'bar',
+    data:{ labels: gradeLabels, datasets:[{ label:'Students', data:[98,112,105,121,108,98], backgroundColor: '#F59E0B', borderRadius: 6, barThickness: 28 }]},
+    options: chartOpts(lang)
+  });
+}
+function chartOpts(lang){
+  return {
+    responsive: true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false } },
+    scales:{
+      x:{ grid:{ display:false }, ticks:{ color: chartTextColor(), font:{ family:(lang==='ar'?'Cairo':'Inter') } }},
+      y:{ grid:{ color: chartBorderColor() }, ticks:{ color: chartTextColor() }, beginAtZero:true }
+    }
+  };
+}
+buildCharts();
+window.addEventListener('smsLangChanged', buildCharts);
+window.addEventListener('resize', ()=>{ stageChart?.resize(); gradeChart?.resize(); });
+</script>
+</body>
+</html>

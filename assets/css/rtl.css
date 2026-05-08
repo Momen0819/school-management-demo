@@ -1,0 +1,9 @@
+/* RTL-only overrides. Bootstrap RTL handles the bulk; we tweak our customs. */
+[dir="rtl"] .bi-chevron-right,
+[dir="rtl"] .bi-chevron-left,
+[dir="rtl"] .bi-arrow-right,
+[dir="rtl"] .bi-arrow-left,
+[dir="rtl"] .icon-flip { transform: scaleX(-1); }
+[dir="rtl"] body { font-family: var(--font-ar); letter-spacing: 0; }
+[dir="rtl"] .table-data thead th { text-align: start; }
+[dir="rtl"] .toast-stack { inset-inline-end: var(--sp-4); inset-inline-start: auto; }

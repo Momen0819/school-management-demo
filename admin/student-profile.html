@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><title>Student Profile — Al-Andalus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/rtl.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="theme-admin" data-portal="admin">
+<div class="app"><main class="content section-stack"><nav class="breadcrumb"><a href="dashboard.html" data-i18n="nav.breadcrumb.dashboard"></a><i class="bi bi-chevron-left icon-flip"></i><a href="students-list.html" data-i18n="nav.breadcrumb.students"></a><i class="bi bi-chevron-left icon-flip"></i><span><bdi>STU-2026-0001</bdi></span></nav>
+
+<section class="profile-hero card">
+  <div class="profile-avatar"><div class="avatar avatar-xl avatar-color-c">أ</div></div>
+  <div class="profile-info">
+    <h1 style="margin:0"><bdi>أحمد محمد علي</bdi></h1>
+    <div class="text-muted" style="margin-top:2px"><bdi dir="ltr">Ahmed Mohamed Ali</bdi></div>
+    <div class="profile-meta">
+      <span><i class="bi bi-hash"></i> <bdi class="mono">STU-2026-0001</bdi></span>
+      <span><i class="bi bi-mortarboard"></i> <span data-i18n="options.grade6"></span> · 6A · <span data-i18n="students.section"></span> A</span>
+      <span><i class="bi bi-calendar3"></i> 2025-2026</span>
+      <span><span class="badge badge-success badge-dot" data-i18n="common.active"></span></span>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <a class="btn btn-secondary" href="student-edit.html"><i class="bi bi-pencil"></i> <span data-i18n="profile.edit"></span></a>
+    <button class="btn btn-secondary"><i class="bi bi-printer"></i> <span data-i18n="profile.report"></span></button>
+    <button class="btn btn-secondary"><i class="bi bi-whatsapp"></i> <span data-i18n="profile.whatsapp"></span></button>
+    <button class="btn btn-icon btn-secondary"><i class="bi bi-three-dots-vertical"></i></button>
+  </div>
+</section>
+
+<section class="card" style="padding:0">
+  <nav class="tabs">
+    <a class="tab active" href="#overview" data-i18n="profile.tabs.overview"></a>
+    <a class="tab" href="#marks" data-i18n="profile.tabs.marks"></a>
+    <a class="tab" href="#attendance" data-i18n="profile.tabs.attendance"></a>
+    <a class="tab" href="#documents" data-i18n="profile.tabs.documents"></a>
+    <a class="tab" href="#contacts" data-i18n="profile.tabs.contacts"></a>
+    <a class="tab" href="#audit" data-i18n="profile.tabs.audit"></a>
+  </nav>
+</section>
+
+<div class="grid-3-1">
+  <div class="section-stack">
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.personalInfo"></h3><a class="btn btn-ghost btn-sm" href="student-edit.html"><i class="bi bi-pencil"></i> <span data-i18n="profile.edit"></span></a></header>
+      <div class="card-body"><dl class="info-grid">
+        <div><dt data-i18n="wiz.nid"></dt><dd class="mono"><bdi dir="ltr">30109150100123</bdi></dd></div>
+        <div><dt data-i18n="wiz.dob"></dt><dd class="mono"><bdi dir="ltr">2014-09-15</bdi> (10 <span data-i18n="common.years"></span>)</dd></div>
+        <div><dt data-i18n="wiz.gender"></dt><dd data-i18n="options.gender.male"></dd></div>
+        <div><dt data-i18n="wiz.nationality"></dt><dd data-i18n="options.nat.eg"></dd></div>
+        <div><dt data-i18n="wiz.religion"></dt><dd data-i18n="options.rel.muslim"></dd></div>
+        <div><dt data-i18n="wiz.enrollDate"></dt><dd class="mono"><bdi dir="ltr">2020-09-10</bdi></dd></div>
+      </dl></div>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.recentMarks"></h3><a href="#marks" class="btn btn-ghost btn-sm"><span data-i18n="common.viewAll"></span> <i class="bi bi-arrow-left icon-flip"></i></a></header>
+      <div class="table-wrap"><table class="table-data"><thead><tr><th data-i18n="teachers.subject"></th><th data-i18n="tdash.exam"></th><th data-i18n="marks.col.total"></th><th data-i18n="pdash.grade"></th><th data-i18n="common.created"></th></tr></thead><tbody>
+        <tr><td data-i18n="options.subj.arabic"></td><td data-i18n="tdash.exam.mid"></td><td class="mono"><bdi dir="ltr">92/100</bdi></td><td><span class="badge badge-success">A</span></td><td class="text-muted">15 Nov 2025</td></tr><tr><td data-i18n="options.subj.math"></td><td data-i18n="tdash.exam.mid"></td><td class="mono"><bdi dir="ltr">78/100</bdi></td><td><span class="badge badge-primary">B+</span></td><td class="text-muted">14 Nov 2025</td></tr><tr><td data-i18n="options.subj.english"></td><td data-i18n="tdash.exam.mid"></td><td class="mono"><bdi dir="ltr">85/100</bdi></td><td><span class="badge badge-success">A-</span></td><td class="text-muted">13 Nov 2025</td></tr><tr><td data-i18n="options.subj.science"></td><td>Quiz</td><td class="mono"><bdi dir="ltr">45/50</bdi></td><td><span class="badge badge-success">A</span></td><td class="text-muted">08 Nov 2025</td></tr><tr><td data-i18n="options.subj.religion"></td><td>Quiz</td><td class="mono"><bdi dir="ltr">19/20</bdi></td><td><span class="badge badge-success">A</span></td><td class="text-muted">05 Nov 2025</td></tr><tr><td data-i18n="options.subj.social"></td><td data-i18n="tdash.exam.mid"></td><td class="mono"><bdi dir="ltr">71/100</bdi></td><td><span class="badge badge-primary">B</span></td><td class="text-muted">12 Nov 2025</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.attendance30"></h3></header>
+      <div class="card-body">
+        <div style="display:flex;gap:24px;margin-bottom:12px">
+          <div><div class="text-muted text-xs" data-i18n="dash.att.present"></div><div class="stat-value text-success">28</div></div>
+          <div><div class="text-muted text-xs" data-i18n="dash.att.absent"></div><div class="stat-value text-danger">1</div></div>
+          <div><div class="text-muted text-xs" data-i18n="dash.att.late"></div><div class="stat-value text-warning">2</div></div>
+          <div style="margin-inline-start:auto;align-self:center"><span class="badge badge-success">96.7% rate</span></div>
+        </div>
+        <div class="att-strip"><div class="att-cell att-present" title="Day 1"></div><div class="att-cell att-present" title="Day 2"></div><div class="att-cell att-present" title="Day 3"></div><div class="att-cell att-present" title="Day 4"></div><div class="att-cell att-present" title="Day 5"></div><div class="att-cell att-present" title="Day 6"></div><div class="att-cell att-present" title="Day 7"></div><div class="att-cell att-absent" title="Day 8"></div><div class="att-cell att-present" title="Day 9"></div><div class="att-cell att-present" title="Day 10"></div><div class="att-cell att-present" title="Day 11"></div><div class="att-cell att-present" title="Day 12"></div><div class="att-cell att-present" title="Day 13"></div><div class="att-cell att-present" title="Day 14"></div><div class="att-cell att-late" title="Day 15"></div><div class="att-cell att-present" title="Day 16"></div><div class="att-cell att-present" title="Day 17"></div><div class="att-cell att-present" title="Day 18"></div><div class="att-cell att-present" title="Day 19"></div><div class="att-cell att-present" title="Day 20"></div><div class="att-cell att-present" title="Day 21"></div><div class="att-cell att-present" title="Day 22"></div><div class="att-cell att-late" title="Day 23"></div><div class="att-cell att-present" title="Day 24"></div><div class="att-cell att-present" title="Day 25"></div><div class="att-cell att-present" title="Day 26"></div><div class="att-cell att-present" title="Day 27"></div><div class="att-cell att-present" title="Day 28"></div><div class="att-cell att-present" title="Day 29"></div><div class="att-cell att-present" title="Day 30"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-stack">
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.primaryContact"></h3></header>
+      <div class="card-body"><dl class="info-grid info-stack">
+        <div><dt data-i18n="wiz.father"></dt><dd><b><bdi>محمد علي حسن</bdi></b></dd></div>
+        <div><dt data-i18n="wiz.mobile"></dt><dd class="mono"><bdi dir="ltr">+20 100 123 4567</bdi> <a class="text-xs" href="#"><i class="bi bi-whatsapp"></i> WhatsApp</a></dd></div>
+        <div><dt data-i18n="wiz.email"></dt><dd class="mono"><bdi dir="ltr">m.ali@example.com</bdi></dd></div>
+        <div><dt data-i18n="wiz.address"></dt><dd>Maadi, Cairo</dd></div>
+      </dl></div>
+    </section>
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.tabs.documents"></h3><button class="btn btn-ghost btn-sm"><i class="bi bi-upload"></i></button></header>
+      <div class="card-body" style="padding-top:8px">
+        <div class="doc-item"><i class="bi bi-file-earmark-pdf doc-icon"></i><div class="doc-name">Birth-cert.pdf<span class="doc-meta">312 KB</span></div><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-download"></i></button></div>
+        <div class="doc-item"><i class="bi bi-file-earmark-image doc-icon"></i><div class="doc-name">ID-front.jpg<span class="doc-meta">1.2 MB</span></div><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-download"></i></button></div>
+        <div class="doc-item"><i class="bi bi-file-earmark-pdf doc-icon"></i><div class="doc-name">Report-2024.pdf<span class="doc-meta">540 KB</span></div><button class="btn btn-icon btn-sm btn-ghost"><i class="bi bi-download"></i></button></div>
+      </div>
+    </section>
+    <section class="card">
+      <header class="card-header"><h3 class="card-title" data-i18n="profile.activity"></h3></header>
+      <div class="card-body" style="padding-top:8px">
+        <ul class="timeline">
+          <li><span class="t-dot"></span><div><b>Marks updated</b> — Math mid-term<div class="t-meta">Ms. Mona · 2h ago</div></div></li>
+          <li><span class="t-dot"></span><div><b>WhatsApp sent</b> — report card<div class="t-meta">System · yesterday</div></div></li>
+          <li><span class="t-dot"></span><div><b>Document uploaded</b> — Birth-cert.pdf<div class="t-meta">Admin · 3d ago</div></div></li>
+          <li><span class="t-dot"></span><div><b>Class assignment</b> — moved to 6A<div class="t-meta">Admin · 2 mo ago</div></div></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+</main></div>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/shell.js"></script></body></html>
